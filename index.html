@@ -210,39 +210,47 @@ body.editing .card{cursor:default}
 .combo h3{font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,46px);line-height:1.3;letter-spacing:.01em;margin:0 0 10px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 .combo h3 .combo-hl{color:var(--gold2)}
 .combo p{color:#f0e6da;font-size:16.5px;margin:0;max-width:640px}
-/* numbered steps — one quiet, premium language for the combo
+/* numbered steps — bold game-UI metalwork shared by the combo
    banner (01-02-03) and the transaction flow (01-02-03-04):
-   large gold-gradient serif numerals with a small line icon
-   beside them, a hairline rule with a tiny diamond under each
-   numeral, and no boxes at all — the combo steps sit directly
-   on the banner, split only by thin vertical rules. A sheen
-   still sweeps the numerals in sequence, and hover lifts each
-   step a touch while its gold rule draws across. */
-.combo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:26px 0 0;padding:22px 0 2px;border-top:1px solid rgba(240,198,109,.35)}
-.combo-steps li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;padding:2px 22px 2px 0;transition:transform .2s}
-.combo-steps li+li{border-left:1px solid rgba(240,198,109,.28);padding-left:22px}
-.combo-steps li:last-child{padding-right:0}
-.combo-steps li:hover{transform:translateY(-2px)}
-.combo-step-text{position:relative;grid-column:1/-1;margin-top:15px;padding-top:14px;border-top:1px solid rgba(240,198,109,.3);font-weight:800;font-size:15.5px;letter-spacing:.06em;line-height:1.45}
-.combo-step-text::before{content:"";position:absolute;top:-3.5px;left:1px;width:6px;height:6px;background:var(--gold2);transform:rotate(45deg)}
-.combo-step-text::after{content:"";position:absolute;top:-1px;left:0;height:1px;width:100%;background:linear-gradient(90deg,var(--gold2),rgba(240,198,109,0));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
-.combo-steps li:hover .combo-step-text::after,.flow li:hover h3::after{transform:scaleX(1)}
-.step-icon{display:grid;place-items:center;flex:none;transition:transform .2s}
-.step-icon svg{width:19px;height:19px}
-.combo-steps .step-icon{justify-self:start;color:var(--gold2);opacity:.9}
-.combo-steps li:hover .step-icon,.flow li:hover .step-icon{transform:translateY(-1px)}
-/* the numeral: gold gradient clipped to the glyphs, with the
-   sequential sheen travelling through the gradient itself */
-.combo-steps .no,.flow .no{display:inline-block;font-family:"Noto Serif TC",serif;font-weight:900;line-height:1;letter-spacing:.02em;color:transparent;-webkit-background-clip:text;background-clip:text;background-size:220% 100%;background-position:115% 0;animation:num-sheen 6s ease-in-out infinite}
-.combo-steps .no{font-size:42px;background-image:linear-gradient(105deg,#d9a441 0%,#f0c66d 30%,#fff6da 50%,#f0c66d 70%,#d9a441 100%)}
+   oversized 3D embossed gold numerals (chrome gradient, dark
+   outline, stacked extrusion shadows), each icon seated in a
+   raised metallic disc badge, and thick gold chevrons between
+   steps pulsing with flowing light in sequence. The combo
+   steps have no boxes — they sit directly on the banner, big
+   and unmissable; the flow steps ride on deep-navy metal
+   plates (see .flow below). The sequential sheen still sweeps
+   the numerals, and hover lifts each step. */
+.combo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;list-style:none;margin:28px 0 0;padding:26px 0 4px;border-top:1px solid rgba(240,198,109,.45)}
+.combo-steps li{position:relative;display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:16px;transition:transform .2s}
+.combo-steps li:hover{transform:translateY(-3px)}
+.combo-step-text{position:relative;grid-column:1/-1;margin-top:16px;padding-top:16px;font-weight:900;font-size:18.5px;letter-spacing:.08em;line-height:1.45;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.combo-step-text::before{content:"";position:absolute;top:0;left:1px;width:46px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--crimson2),var(--gold2));box-shadow:0 2px 8px rgba(217,164,65,.55)}
+/* thick gold chevron between steps, light flowing through it */
+.combo-steps li:not(:last-child)::after,.flow li:not(:last-child)::after{content:"";position:absolute;top:34px;right:-30px;width:19px;height:19px;border-top:7px solid var(--gold2);border-right:7px solid var(--gold2);border-radius:3px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5));animation:chev-flow 1.8s ease-in-out infinite;pointer-events:none;z-index:2}
+.combo-steps li:nth-child(2)::after,.flow li:nth-child(2)::after{animation-delay:.35s}
+.flow li:nth-child(3)::after{animation-delay:.7s}
+@keyframes chev-flow{0%,100%{transform:translate(0,-50%) rotate(45deg);opacity:.4}50%{transform:translate(7px,-50%) rotate(45deg);opacity:1}}
+/* icon in a raised metallic disc: domed gradient face, bevelled
+   rim, engraved inner ring, deep cast shadow */
+.step-icon{position:relative;display:grid;place-items:center;flex:none;border-radius:50%;color:#3a2403;background:radial-gradient(circle at 32% 26%,#fff3cf 0%,#f7d57e 34%,#e3ac3e 62%,#b57f1c 88%,#96690f 100%);border:2px solid #6b4508;box-shadow:inset 0 3px 5px rgba(255,255,255,.85),inset 0 -6px 10px rgba(90,55,4,.55),inset 0 0 0 3px rgba(255,240,190,.35),0 10px 20px rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.4);transition:transform .2s,box-shadow .2s}
+.step-icon::before{content:"";position:absolute;inset:5px;border-radius:50%;border:1.5px solid rgba(107,69,8,.55);box-shadow:inset 0 1px 2px rgba(255,255,255,.6);pointer-events:none}
+.step-icon svg{width:25px;height:25px;position:relative;z-index:1;filter:drop-shadow(0 1px 0 rgba(255,248,220,.8))}
+.combo-steps .step-icon{width:56px;height:56px}
+.combo-steps li:hover .step-icon,.flow li:hover .step-icon{transform:translateY(-2px) scale(1.06);box-shadow:inset 0 3px 5px rgba(255,255,255,.9),inset 0 -6px 10px rgba(90,55,4,.5),inset 0 0 0 3px rgba(255,240,190,.45),0 16px 28px rgba(0,0,0,.5),0 4px 8px rgba(0,0,0,.4)}
+/* the numeral: chrome-gold gradient clipped to the glyphs, dark
+   outline, stacked drop-shadows for a cast-metal extrusion,
+   with the sequential sheen travelling across the face */
+.combo-steps .no,.flow .no{display:inline-block;font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:700;line-height:.95;letter-spacing:.03em;color:transparent;-webkit-text-stroke:1.5px #5c3a06;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%),linear-gradient(180deg,#fffbe9 0%,#ffeeb4 18%,#f7d57e 38%,#c9962f 52%,#8a5f0d 58%,#eec25e 76%,#fff0bc 92%,#d9a441 100%);background-size:240% 100%,100% 100%;background-position:130% 0,0 0;animation:num-sheen 5s ease-in-out infinite}
+.combo-steps .no{font-size:70px;filter:drop-shadow(0 2px 0 #8a5f0d) drop-shadow(0 4px 0 rgba(74,45,4,.9)) drop-shadow(0 11px 15px rgba(0,0,0,.55))}
 .combo-steps li:nth-child(2) .no,.flow li:nth-child(2) .no{animation-delay:.55s}
 .combo-steps li:nth-child(3) .no,.flow li:nth-child(3) .no{animation-delay:1.1s}
 .flow li:nth-child(4) .no{animation-delay:1.65s}
-@keyframes num-sheen{0%{background-position:115% 0}18%,100%{background-position:-115% 0}}
+@keyframes num-sheen{0%{background-position:130% 0,0 0}20%,100%{background-position:-130% 0,0 0}}
 body.editing .combo-steps li:hover,body.editing .flow li:hover{transform:none}
 @media (prefers-reduced-motion:reduce){
-  .combo-steps .no,.flow .no{animation:none;background-position:50% 0}
-  .combo-steps li,.flow li,.step-icon,.combo-step-text::after,.flow h3::after{transition:none}
+  .combo-steps .no,.flow .no{animation:none;background-position:50% 0,0 0}
+  .combo-steps li:not(:last-child)::after,.flow li:not(:last-child)::after{animation:none;opacity:.9;transform:translate(0,-50%) rotate(45deg)}
+  .combo-steps li,.flow li,.step-icon{transition:none}
   .combo-steps li:hover,.flow li:hover,.combo-steps li:hover .step-icon,.flow li:hover .step-icon{transform:none}
 }
 .combo-action{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;align-items:stretch;max-width:270px}
@@ -271,19 +279,19 @@ body.editing .combo .btn::after{animation:none;opacity:0}
 /* merged: transaction flow + purchase notes — full site container
    width (.wrap), same left/right edges as every other section */
 .buy{max-width:none}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0 0 26px;padding:6px 0 0;border-top:1px solid var(--line)}
-.flow li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;padding:24px 24px 8px 0;min-width:0;transition:transform .2s}
-.flow li+li{border-left:1px solid var(--line);padding-left:24px}
-.flow li:last-child{padding-right:0}
-.flow li:hover{transform:translateY(-2px)}
-.flow .no{font-size:46px;background-image:linear-gradient(105deg,#a8740f 0%,#d9a441 30%,#f7d57e 50%,#d9a441 70%,#a8740f 100%)}
-@media (prefers-color-scheme:dark){.flow .no{background-image:linear-gradient(105deg,#d9a441 0%,#f0c66d 30%,#fff6da 50%,#f0c66d 70%,#d9a441 100%)}}
-.flow .step-icon{justify-self:start;color:#b07d14}
-@media (prefers-color-scheme:dark){.flow .step-icon{color:var(--gold2)}}
-.flow h3{position:relative;grid-column:1/-1;margin:17px 0 8px;padding-top:15px;border-top:1px solid rgba(217,164,65,.45);font-size:17px;line-height:1.45;letter-spacing:.02em}
-.flow h3::before{content:"";position:absolute;top:-3.5px;left:1px;width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
-.flow h3::after{content:"";position:absolute;top:-1px;left:0;height:1px;width:100%;background:linear-gradient(90deg,var(--gold),rgba(217,164,65,0));transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
-.flow p{grid-column:1/-1;margin:0;color:var(--muted);font-size:13.5px;line-height:1.7}
+/* each flow step on a deep-navy metal plate: brushed gradient
+   face, gold rim, bright top highlight, crimson-to-gold crest
+   bar, and a heavy cast shadow against the pale page */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px;list-style:none;margin:0 0 30px;padding:8px 0 0}
+.flow li{position:relative;display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:15px;padding:28px 24px 24px;min-width:0;color:#fff;border-radius:18px;border:1.5px solid rgba(240,198,109,.7);background:radial-gradient(340px 170px at 18% -30%,rgba(240,198,109,.32),transparent 62%),linear-gradient(165deg,#22355e 0%,#14264a 42%,#0a1120 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.38),inset 0 -14px 26px rgba(0,0,0,.5),inset 0 0 0 1px rgba(0,0,0,.35),0 20px 38px rgba(10,17,32,.34),0 6px 14px rgba(10,17,32,.24);transition:transform .2s,box-shadow .2s,border-color .2s}
+.flow li::before{content:"";position:absolute;top:0;left:22px;right:22px;height:5px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,var(--crimson2),var(--gold2));box-shadow:0 3px 10px rgba(217,164,65,.5)}
+.flow li:hover{transform:translateY(-4px);border-color:var(--gold2);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -14px 26px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.35),0 28px 48px rgba(10,17,32,.42),0 8px 18px rgba(10,17,32,.28)}
+.flow li:not(:last-child)::after{top:58px;border-color:#d9a441;filter:drop-shadow(0 3px 5px rgba(10,17,32,.45))}
+.flow .no{font-size:62px;filter:drop-shadow(0 2px 0 #8a5f0d) drop-shadow(0 4px 0 rgba(40,24,2,.9)) drop-shadow(0 10px 14px rgba(0,0,0,.65))}
+.flow .step-icon{width:52px;height:52px}
+.flow h3{position:relative;grid-column:1/-1;margin:18px 0 9px;padding-top:16px;font-size:18px;line-height:1.45;letter-spacing:.03em;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.flow h3::before{content:"";position:absolute;top:0;left:1px;width:42px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--crimson2),var(--gold2));box-shadow:0 2px 8px rgba(217,164,65,.5)}
+.flow p{grid-column:1/-1;margin:0;color:#c9d4e8;font-size:13.5px;line-height:1.75}
 .buy .warn{margin:0 0 26px;padding:18px 20px}
 .buy-sub{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 12px}
 .buy .faq{max-width:none}
@@ -293,28 +301,34 @@ body.editing .combo .btn::after{animation:none;opacity:0}
   .combo{grid-template-columns:auto minmax(0,1fr);align-items:start}
   .combo-icon{margin-top:6px}
   .combo-action{grid-column:2;max-width:340px}
-  /* flow wraps to 2x2, split by the same hairlines */
+  /* flow wraps to 2x2 plates; the row-end chevron would point
+     off the edge, so it drops out */
   .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .flow li:nth-child(3){border-left:0;padding-left:0}
-  .flow li:nth-child(n+3){border-top:1px solid var(--line)}
+  .flow li:nth-child(2)::after{display:none}
 }
 @media(max-width:720px){
   .combo-action{grid-column:auto}
-  /* both step lists stack, split by hairlines instead of boxes */
-  .combo-steps{grid-template-columns:1fr;margin-top:22px;padding-top:6px}
-  .combo-steps li{grid-template-columns:auto auto minmax(0,1fr);column-gap:14px;padding:15px 0}
-  .combo-steps li+li{border-left:0;border-top:1px solid rgba(240,198,109,.25);padding-left:0}
-  .combo-steps .no{font-size:34px}
-  .combo-step-text{grid-column:3;margin-top:0;padding-top:0;border-top:0}
-  .combo-step-text::before,.combo-step-text::after{display:none}
-  .flow{grid-template-columns:1fr}
-  .flow li{grid-template-columns:auto auto minmax(0,1fr);column-gap:14px;padding:20px 0 4px}
-  .flow li+li{border-left:0;border-top:1px solid var(--line);padding-left:0}
-  .flow li:nth-child(3){border-top:1px solid var(--line)}
-  .flow .no{font-size:36px}
-  .flow h3{grid-column:3;margin:0;padding-top:0;border-top:0}
-  .flow h3::before,.flow h3::after{display:none}
-  .flow p{grid-column:1/-1;margin-top:10px}
+  /* both step lists stack vertically; chevrons turn to point
+     down between rows, still flowing in sequence */
+  .combo-steps{grid-template-columns:1fr;gap:34px;margin-top:24px;padding-top:24px}
+  .combo-steps li{grid-template-columns:auto auto minmax(0,1fr);column-gap:15px}
+  .combo-steps .no{font-size:56px}
+  .combo-steps .step-icon{width:50px;height:50px}
+  .combo-step-text{grid-column:3;margin-top:0;padding-top:0;font-size:17.5px}
+  .combo-step-text::before{display:none}
+  .combo-steps li:not(:last-child)::after{top:auto;bottom:-27px;right:auto;left:24px;animation-name:chev-flow-v}
+  .flow{grid-template-columns:1fr;gap:36px}
+  .flow li{grid-template-columns:auto auto minmax(0,1fr);column-gap:15px;padding:26px 22px 22px}
+  .flow .no{font-size:54px}
+  .flow .step-icon{width:48px;height:48px}
+  .flow h3{grid-column:3;margin:0;padding-top:0;font-size:17.5px}
+  .flow h3::before{display:none}
+  .flow p{grid-column:1/-1;margin-top:14px}
+  .flow li:not(:last-child)::after,.flow li:nth-child(2)::after{display:block;top:auto;bottom:-31px;right:auto;left:50%;margin-left:-13px;animation-name:chev-flow-v}
+  @keyframes chev-flow-v{0%,100%{transform:translate(0,0) rotate(135deg);opacity:.4}50%{transform:translate(0,7px) rotate(135deg);opacity:1}}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+  .combo-steps li:not(:last-child)::after,.flow li:not(:last-child)::after{animation:none;transform:rotate(135deg)}
 }
 .warn{display:flex;gap:16px;background:rgba(200,16,46,.07);border:1.5px solid rgba(200,16,46,.35);border-radius:var(--radius);padding:22px 24px;margin-top:22px;align-items:flex-start}
 .warn svg{flex:none;margin-top:2px}
