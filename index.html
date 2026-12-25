@@ -210,48 +210,56 @@ body.editing .card{cursor:default}
 .combo h3{font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,46px);line-height:1.3;letter-spacing:.01em;margin:0 0 10px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 .combo h3 .combo-hl{color:var(--gold2)}
 .combo p{color:#f0e6da;font-size:16.5px;margin:0;max-width:640px}
-/* numbered steps — refined game-official style shared by the combo
+/* numbered steps — one editorial serif language for the combo
    banner (01-02-03) and the transaction flow (01-02-03-04):
-   a medium gold-gradient numeral with a soft shadow (no outline,
-   no extrusion), each icon in a deep-navy medallion with a thin
-   gold ring and a gentle inner glow, and a hairline gradient
-   connector between steps with a small light dot travelling
-   along it. The combo steps have no boxes — they sit directly on
-   the banner, separated by the medallions and whitespace; the
-   flow steps ride on pale refined cards (see .flow below). A
-   sheen sweeps the numerals in sequence, hover lifts each step. */
-.combo-steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;margin:30px 0 0;padding:28px 0 6px;border-top:1px solid rgba(240,198,109,.28);--dot-from:17%;--dot-to:83%}
-/* hairline connector running through the medallion centres,
-   fading out at both ends, with one soft light dot gliding
-   from the first step to the last */
-.combo-steps::before,.flow::before{content:"";position:absolute;height:1px;background:linear-gradient(90deg,transparent,rgba(240,198,109,.55) 16%,rgba(240,198,109,.55) 84%,transparent);pointer-events:none}
-.combo-steps::before{top:108px;left:17%;right:17%}
-.combo-steps::after,.flow::after{content:"";position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#fff8e1 0%,var(--gold2) 55%,rgba(240,198,109,0) 100%);box-shadow:0 0 10px 2px rgba(240,198,109,.75);animation:step-dot 3.6s ease-in-out infinite;pointer-events:none;z-index:2}
-.combo-steps::after{top:105px;left:var(--dot-from)}
-@keyframes step-dot{0%{left:var(--dot-from);opacity:0}14%{opacity:1}86%{opacity:1}100%{left:var(--dot-to);opacity:0}}
-@keyframes step-dot-v{0%{top:var(--dot-from);opacity:0}14%{opacity:1}86%{opacity:1}100%{top:var(--dot-to);opacity:0}}
-.combo-steps li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;transition:transform .25s}
-.combo-steps li:hover{transform:translateY(-3px)}
-.combo-step-text{font-weight:700;font-size:16.5px;letter-spacing:.14em;text-indent:.14em;line-height:1.5;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-/* icon medallion: deep-navy gradient face, thin gold ring,
-   engraved inner ring, soft top light and a faint gold halo */
-.step-icon{position:relative;display:grid;place-items:center;flex:none;width:72px;height:72px;border-radius:50%;color:var(--gold2);background:radial-gradient(circle at 50% 0%,rgba(240,198,109,.30),transparent 58%),radial-gradient(circle at 35% 28%,#2b4374 0%,#182b52 52%,#0d1830 100%);border:1px solid rgba(240,198,109,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -10px 18px rgba(0,0,0,.35),0 14px 28px rgba(0,0,0,.30),0 0 0 5px rgba(240,198,109,.08);transition:transform .25s,box-shadow .25s}
-.step-icon::before{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid rgba(240,198,109,.38);pointer-events:none}
-.step-icon svg{width:27px;height:27px;stroke-width:1.7;position:relative;z-index:1;filter:drop-shadow(0 1px 4px rgba(240,198,109,.45))}
-.combo-steps li:hover .step-icon,.flow li:hover .step-icon{transform:translateY(-2px) scale(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -10px 18px rgba(0,0,0,.32),0 18px 34px rgba(0,0,0,.34),0 0 0 6px rgba(240,198,109,.14)}
-/* the numeral: a fine gold gradient clipped to the glyphs with a
-   soft shadow, and the sequential sheen travelling across it */
-.combo-steps .no,.flow .no{display:inline-block;font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:600;line-height:1;letter-spacing:.14em;color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%),linear-gradient(180deg,#f7e3ae 0%,#eec25e 46%,#c9962f 78%,#e9c46a 100%);background-size:240% 100%,100% 100%;background-position:130% 0,0 0;animation:num-sheen 5s ease-in-out infinite}
-.combo-steps .no{font-size:29px;filter:drop-shadow(0 2px 7px rgba(0,0,0,.40))}
-.combo-steps li:nth-child(2) .no,.flow li:nth-child(2) .no{animation-delay:.55s}
-.combo-steps li:nth-child(3) .no,.flow li:nth-child(3) .no{animation-delay:1.1s}
-.flow li:nth-child(4) .no{animation-delay:1.65s}
+   a spaced STEP label, a large gold-gradient serif numeral with
+   the small line icon aligned beside it, then a hairline gold
+   rule centred on a tiny diamond. No medallions, boxes, cards,
+   or 3D extrusion — only faint column dividers and whitespace.
+   A sheen sweeps each numeral in sequence while a soft gloss
+   travels along its rule; hover lifts the whole step slightly. */
+.combo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:34px 0 0;padding:30px 0 8px;border-top:1px solid rgba(240,198,109,.24)}
+.combo-steps li,.flow li{position:relative;min-width:0;transition:transform .28s ease}
+.combo-steps li{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"label label label label" ". no icon ." "rule rule rule rule" "text text text text";align-items:center;align-content:start;justify-items:center;column-gap:16px;row-gap:9px;padding:10px 26px 8px;text-align:center}
+.combo-steps li+li{border-left:1px solid rgba(240,198,109,.15)}
+.combo-steps li:hover,.flow li:hover{transform:translateY(-3px)}
+.step-label{grid-area:label;max-width:100%;font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-size:12px;font-weight:700;line-height:1;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:rgba(240,198,109,.8);overflow-wrap:anywhere}
+.flow .step-label{justify-self:start;color:#a5761d;text-indent:0}
+@media (prefers-color-scheme:dark){.flow .step-label{color:rgba(240,198,109,.82)}}
+.combo-step-text{grid-area:text;font-weight:800;font-size:18px;letter-spacing:.13em;text-indent:.13em;line-height:1.55;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.38);overflow-wrap:break-word}
+/* the icon stands on its own — no disc or badge behind it */
+.step-icon{grid-area:icon;display:grid;place-items:center;width:34px;height:34px;color:var(--gold2);filter:drop-shadow(0 2px 8px rgba(240,198,109,.35));transition:transform .28s ease,color .28s ease,filter .28s ease}
+.step-icon svg{width:30px;height:30px;stroke-width:1.65}
+.flow .step-icon{justify-self:start;width:36px;height:36px;color:#b9821f;filter:drop-shadow(0 2px 7px rgba(185,130,31,.24))}
+.flow .step-icon svg{width:31px;height:31px}
+@media (prefers-color-scheme:dark){.flow .step-icon{color:var(--gold2);filter:drop-shadow(0 2px 8px rgba(240,198,109,.32))}}
+.combo-steps li:hover .step-icon,.flow li:hover .step-icon{transform:translateY(-2px);filter:drop-shadow(0 4px 12px rgba(240,198,109,.5))}
+/* hairline rule: gradient fading at both ends, a small diamond
+   at its centre, and a gloss that glides along the line */
+.step-rule{grid-area:rule;position:relative;width:min(172px,100%);height:1px;margin:9px 0 8px;background:linear-gradient(90deg,transparent,rgba(240,198,109,.48) 18%,rgba(240,198,109,.95) 50%,rgba(240,198,109,.48) 82%,transparent)}
+.flow .step-rule{width:100%;background:linear-gradient(90deg,transparent,rgba(185,130,31,.42) 16%,rgba(185,130,31,.9) 50%,rgba(185,130,31,.42) 84%,transparent)}
+@media (prefers-color-scheme:dark){.flow .step-rule{background:linear-gradient(90deg,transparent,rgba(240,198,109,.42) 16%,rgba(240,198,109,.9) 50%,rgba(240,198,109,.42) 84%,transparent)}}
+.step-rule::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#fff0b8 0%,#e9bd55 52%,#a8740f 100%);box-shadow:0 0 0 4px rgba(240,198,109,.08),0 0 13px rgba(217,164,65,.58)}
+.step-rule::after{content:"";position:absolute;left:0;top:0;width:28%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,248,214,.98),transparent);box-shadow:0 0 8px rgba(240,198,109,.85);opacity:0;transform:translateX(-125%);animation:rule-gloss 5.4s ease-in-out infinite;pointer-events:none}
+@keyframes rule-gloss{0%{transform:translateX(-125%);opacity:0}10%{opacity:1}38%{transform:translateX(465%);opacity:0}100%{transform:translateX(465%);opacity:0}}
+/* the numeral: large serif glyphs in a multi-stop gold gradient
+   with a soft halo and the sequential sheen travelling across */
+.combo-steps .no,.flow .no{grid-area:no;display:inline-block;font-family:"Noto Serif TC",Georgia,serif;font-weight:900;line-height:.94;letter-spacing:.015em;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.92) 50%,transparent 60%),linear-gradient(180deg,#fff3c4 0%,#f6d47c 30%,#d9a441 58%,#9a6414 82%,#eec25e 100%);background-size:240% 100%,100% 100%;background-position:130% 0,0 0;animation:num-sheen 5.4s ease-in-out infinite;transition:filter .28s ease}
+.combo-steps .no{font-size:64px;filter:drop-shadow(0 3px 12px rgba(240,198,109,.34)) drop-shadow(0 2px 7px rgba(0,0,0,.42))}
+.flow .no{font-size:68px;filter:drop-shadow(0 3px 11px rgba(201,150,47,.30))}
+.combo-steps li:hover .no,.flow li:hover .no{filter:drop-shadow(0 5px 16px rgba(240,198,109,.5)) drop-shadow(0 2px 7px rgba(0,0,0,.28))}
+.combo-steps li:nth-child(2) .no,.flow li:nth-child(2) .no,.combo-steps li:nth-child(2) .step-rule::after,.flow li:nth-child(2) .step-rule::after{animation-delay:.55s}
+.combo-steps li:nth-child(3) .no,.flow li:nth-child(3) .no,.combo-steps li:nth-child(3) .step-rule::after,.flow li:nth-child(3) .step-rule::after{animation-delay:1.1s}
+.flow li:nth-child(4) .no,.flow li:nth-child(4) .step-rule::after{animation-delay:1.65s}
 @keyframes num-sheen{0%{background-position:130% 0,0 0}20%,100%{background-position:-130% 0,0 0}}
-body.editing .combo-steps li:hover,body.editing .flow li:hover{transform:none}
+body.editing .combo-steps li:hover,body.editing .flow li:hover,body.editing .combo-steps li:hover .step-icon,body.editing .flow li:hover .step-icon{transform:none}
+body.editing .combo-steps .no{color:var(--gold2);-webkit-text-fill-color:var(--gold2);background-image:none;filter:none}
+body.editing .flow .no{color:#9a6414;-webkit-text-fill-color:#9a6414;background-image:none;filter:none}
+@media (prefers-color-scheme:dark){body.editing .flow .no{color:var(--gold2);-webkit-text-fill-color:var(--gold2)}}
 @media (prefers-reduced-motion:reduce){
   .combo-steps .no,.flow .no{animation:none;background-position:50% 0,0 0}
-  .combo-steps::after,.flow::after{animation:none;opacity:0}
-  .combo-steps li,.flow li,.step-icon{transition:none}
+  .step-rule::after{animation:none;opacity:0}
+  .combo-steps li,.flow li,.step-icon,.combo-steps .no,.flow .no{transition:none}
   .combo-steps li:hover,.flow li:hover,.combo-steps li:hover .step-icon,.flow li:hover .step-icon{transform:none}
 }
 .combo-action{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;align-items:stretch;max-width:270px}
@@ -280,22 +288,16 @@ body.editing .combo .btn::after{animation:none;opacity:0}
 /* merged: transaction flow + purchase notes — full site container
    width (.wrap), same left/right edges as every other section */
 .buy{max-width:none}
-/* each flow step on a pale refined card: hairline border, large
-   radius, soft layered shadows and a gold hairline crest, with
-   the navy medallion and gold numeral for contrast. The
-   connector line and its travelling dot run behind the cards,
-   showing only in the gaps between them. */
-.flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;list-style:none;margin:0 0 30px;padding:6px 0 0;--dot-from:12.5%;--dot-to:87.5%}
-.flow::before{top:68px;left:12.5%;right:12.5%;z-index:0}
-.flow::after{top:65px;left:var(--dot-from)}
-.flow li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;padding:30px 26px 26px;min-width:0;color:var(--text);border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),color-mix(in srgb,var(--surface) 86%,var(--band)));box-shadow:0 1px 2px rgba(10,17,32,.05),0 12px 28px -12px rgba(10,17,32,.16),0 26px 48px -24px rgba(10,17,32,.20);transition:transform .25s,box-shadow .25s,border-color .25s}
-.flow li::before{content:"";position:absolute;top:0;left:26px;right:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(217,164,65,.85) 30%,rgba(224,35,68,.55) 72%,transparent)}
-.flow li:hover{transform:translateY(-4px);border-color:rgba(217,164,65,.55);box-shadow:0 2px 4px rgba(10,17,32,.05),0 18px 36px -12px rgba(10,17,32,.20),0 34px 56px -24px rgba(10,17,32,.26)}
-.flow .no{position:absolute;top:26px;right:26px;font-size:34px;filter:drop-shadow(0 2px 6px rgba(201,150,47,.35))}
-.flow .step-icon{width:64px;height:64px}
-.flow h3{position:relative;margin:22px 0 10px;padding-top:16px;font-size:17.5px;font-weight:900;line-height:1.45;letter-spacing:.04em;color:var(--text)}
-.flow h3::before{content:"";position:absolute;top:0;left:1px;width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--crimson2),var(--gold2))}
-.flow p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
+/* the transaction flow speaks the same language on the light
+   ground: large serif numerals and hairline rules, separated
+   only by faint gold column dividers — no cards */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:6px 0 40px;padding:14px 0 6px}
+.flow li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"label label" "no icon" "rule rule" "title title" "desc desc";align-items:center;align-content:start;justify-items:start;column-gap:16px;row-gap:9px;padding:12px 30px 10px 0;color:var(--text)}
+.flow li+li{border-left:1px solid color-mix(in srgb,var(--gold) 24%,transparent);padding-left:30px}
+.flow li:last-child{padding-right:0}
+.flow .step-rule{margin:10px 0 9px}
+.flow h3{grid-area:title;margin:0;font-size:20px;font-weight:900;line-height:1.45;letter-spacing:.035em;color:var(--text);overflow-wrap:break-word}
+.flow p{grid-area:desc;margin:0;color:var(--muted);font-size:14.5px;line-height:1.85;overflow-wrap:break-word}
 .buy .warn{margin:0 0 26px;padding:18px 20px}
 .buy-sub{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 12px}
 .buy .faq{max-width:none}
@@ -305,30 +307,37 @@ body.editing .combo .btn::after{animation:none;opacity:0}
   .combo{grid-template-columns:auto minmax(0,1fr);align-items:start}
   .combo-icon{margin-top:6px}
   .combo-action{grid-column:2;max-width:340px}
-  /* flow wraps to 2x2 cards */
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+  /* flow wraps to 2x2, dividers turning with the grid */
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:36px;padding-top:4px}
+  .flow li{padding:26px 30px 26px 0}
+  .flow li:nth-child(odd){border-left:0;padding-left:0;padding-right:30px}
+  .flow li:nth-child(even){border-left:1px solid color-mix(in srgb,var(--gold) 24%,transparent);padding-left:30px;padding-right:0}
+  .flow li:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--gold) 24%,transparent)}
 }
 @media(max-width:720px){
   .combo-action{grid-column:auto}
-  /* both step lists stack vertically: medallion on the left,
-     numeral and label on the right, the connector turning into
-     a vertical hairline with the light dot gliding down it */
-  .combo-steps{grid-template-columns:1fr;gap:26px;margin-top:24px;padding-top:24px;--dot-from:53px;--dot-to:calc(100% - 41px)}
-  .combo-steps::before{top:56px;bottom:38px;left:31px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,transparent,rgba(240,198,109,.55) 14%,rgba(240,198,109,.55) 86%,transparent)}
-  .combo-steps::after{left:28px;top:var(--dot-from);animation-name:step-dot-v}
-  .combo-steps li{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;row-gap:3px;align-items:center;text-align:left}
-  .combo-steps .step-icon{grid-column:1;grid-row:1/3;width:64px;height:64px}
-  .combo-steps .no{grid-column:2;grid-row:1;font-size:26px}
-  .combo-step-text{grid-column:2;grid-row:2;font-size:16px;text-indent:0}
-  .flow{grid-template-columns:1fr;gap:20px;--dot-from:57px;--dot-to:calc(100% - 57px)}
-  .flow::before{top:60px;bottom:60px;left:53px;right:auto;width:1px;height:auto;background:linear-gradient(180deg,transparent,rgba(240,198,109,.55) 12%,rgba(240,198,109,.55) 88%,transparent)}
-  .flow::after{left:50px;top:var(--dot-from);animation-name:step-dot-v}
-  .flow li{display:grid;grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto auto;column-gap:18px;row-gap:3px;align-items:center;padding:24px 22px 22px}
-  .flow .step-icon{grid-column:1;grid-row:1/3;width:64px;height:64px}
-  .flow .no{position:static;grid-column:2;grid-row:1;font-size:27px}
-  .flow h3{grid-column:2;grid-row:2;margin:0;padding-top:0;font-size:17px}
-  .flow h3::before{display:none}
-  .flow p{grid-column:1/-1;margin-top:16px}
+  /* both step lists stack vertically, left-aligned, separated
+     by faint horizontal hairlines */
+  .combo-steps{grid-template-columns:1fr;margin-top:26px;padding:10px 0 2px}
+  .combo-steps li{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"label label" "no icon" "rule rule" "text text";justify-items:start;text-align:left;padding:24px 2px 22px;row-gap:8px}
+  .combo-steps li:first-child{padding-top:10px}
+  .combo-steps li+li{border-left:0;border-top:1px solid rgba(240,198,109,.15)}
+  .combo-steps .step-label{text-indent:0}
+  .combo-steps .no{font-size:56px}
+  .combo-steps .step-icon{width:32px;height:32px}
+  .combo-steps .step-icon svg{width:28px;height:28px}
+  .combo-steps .step-rule{width:min(216px,100%);margin:8px 0 7px}
+  .combo-step-text{font-size:17px;letter-spacing:.1em;text-indent:0}
+  .flow{grid-template-columns:1fr;margin-bottom:34px;padding-top:2px}
+  .flow li,.flow li:nth-child(odd),.flow li:nth-child(even){border-left:0;padding:24px 2px 22px}
+  .flow li:first-child{padding-top:10px}
+  .flow li+li{border-top:1px solid color-mix(in srgb,var(--gold) 24%,transparent)}
+  .flow .no{font-size:58px}
+  .flow .step-icon{width:33px;height:33px}
+  .flow .step-icon svg{width:29px;height:29px}
+  .flow .step-rule{margin:8px 0 7px}
+  .flow h3{font-size:19px}
+  .flow p{font-size:14.5px;line-height:1.82}
 }
 .warn{display:flex;gap:16px;background:rgba(200,16,46,.07);border:1.5px solid rgba(200,16,46,.35);border-radius:var(--radius);padding:22px 24px;margin-top:22px;align-items:flex-start}
 .warn svg{flex:none;margin-top:2px}
@@ -598,9 +607,9 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
         <h3>更多的<span class="combo-hl">頂級組合</span>！清單任選</h3>
         <p>國際服(台服)；日服，各種組合清單任你挑，查到想要的組合後，複製組合編號聯絡賣家諮詢即可。</p>
         <ol class="combo-steps">
-          <li><span class="no">01</span><span class="step-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span class="combo-step-text">查組合清單</span></li>
-          <li><span class="no">02</span><span class="step-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="combo-step-text">複製組合編號</span></li>
-          <li><span class="no">03</span><span class="step-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.8"/></svg></span><span class="combo-step-text">聯絡賣家諮詢</span></li>
+          <li><span class="step-label">STEP 01</span><span class="no">01</span><span class="step-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span class="step-rule" aria-hidden="true"></span><span class="combo-step-text">查組合清單</span></li>
+          <li><span class="step-label">STEP 02</span><span class="no">02</span><span class="step-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><span class="step-rule" aria-hidden="true"></span><span class="combo-step-text">複製組合編號</span></li>
+          <li><span class="step-label">STEP 03</span><span class="no">03</span><span class="step-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01" stroke-width="2.8"/></svg></span><span class="step-rule" aria-hidden="true"></span><span class="combo-step-text">聯絡賣家諮詢</span></li>
         </ol>
       </div>
       <div class="combo-action">
@@ -684,10 +693,10 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
     </div>
     <div class="buy">
       <ol class="flow">
-        <li><div class="no">01</div><span class="step-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><h3>確認平台與方案</h3><p>先確認裝置是安卓還是 iOS，再挑方案，記下組合編號；諮詢時直接報編號，或在方案詳情點「複製文字並前往 8591 下單」，把複製好的詢問文字貼給賣家確認庫存。</p></li>
-        <li><div class="no">02</div><span class="step-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M8.5 10.5V6.5a3.5 3.5 0 0 1 7 0v4"/></svg></span><h3>於 8591 下單</h3><p>聯絡賣家後，將會協助給您購買資訊，前往賣場下單付款。</p></li>
-        <li><div class="no">03</div><span class="step-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5M16.5 7l3 3M13.8 9.7l2.4 2.4"/></svg></span><h3>購買與登入帳號</h3><p>1.若為萬代帳號請直接選擇萬代登入方式即可。2.若為繼承碼，繼承碼為一次性，並經賣家重複檢查。請在網路順暢時登入，引繼讀取中切勿中斷，以免帳號遺失。</p></li>
-        <li><div class="no">04</div><span class="step-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg></span><h3>確認與領收商品</h3><p>登入後馬上確認帳號內容，若為繼承碼請至設定綁定自己的社群帳號密碼，避免繼承碼失效後無法再登入。完成後請記得領收商品給予好評。</p></li>
+        <li><span class="step-label">STEP 01</span><div class="no">01</div><span class="step-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></span><span class="step-rule" aria-hidden="true"></span><h3>確認平台與方案</h3><p>先確認裝置是安卓還是 iOS，再挑方案，記下組合編號；諮詢時直接報編號，或在方案詳情點「複製文字並前往 8591 下單」，把複製好的詢問文字貼給賣家確認庫存。</p></li>
+        <li><span class="step-label">STEP 02</span><div class="no">02</div><span class="step-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M8.5 10.5V6.5a3.5 3.5 0 0 1 7 0v4"/></svg></span><span class="step-rule" aria-hidden="true"></span><h3>於 8591 下單</h3><p>聯絡賣家後，將會協助給您購買資訊，前往賣場下單付款。</p></li>
+        <li><span class="step-label">STEP 03</span><div class="no">03</div><span class="step-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15.5" r="4.5"/><path d="M11.2 12.3L20 3.5M16.5 7l3 3M13.8 9.7l2.4 2.4"/></svg></span><span class="step-rule" aria-hidden="true"></span><h3>購買與登入帳號</h3><p>1.若為萬代帳號請直接選擇萬代登入方式即可。2.若為繼承碼，繼承碼為一次性，並經賣家重複檢查。請在網路順暢時登入，引繼讀取中切勿中斷，以免帳號遺失。</p></li>
+        <li><span class="step-label">STEP 04</span><div class="no">04</div><span class="step-icon" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg></span><span class="step-rule" aria-hidden="true"></span><h3>確認與領收商品</h3><p>登入後馬上確認帳號內容，若為繼承碼請至設定綁定自己的社群帳號密碼，避免繼承碼失效後無法再登入。完成後請記得領收商品給予好評。</p></li>
       </ol>
       <div class="warn">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#c8102e" stroke-width="2.2"><path d="M12 3L2 20h20z"/><path d="M12 10v4M12 17.5v.5"/></svg>
@@ -1266,8 +1275,8 @@ var SELECTORS = [
   ".sec-tag", ".sec-head h2", ".sec-head p",
   ".finder h3", ".finder .pill", ".finder-foot .result span", ".finder-foot .btn",
   "#platSeg button", "#catRow .pill",
-  ".combo-badge", ".combo h3", ".combo p", ".combo-step-text", ".combo .btn", ".combo-note-text",
-  ".flow .no", ".flow h3", ".flow p", ".warn p", ".buy-sub",
+  ".combo-badge", ".combo h3", ".combo p", ".combo-steps .step-label", ".combo-steps .no", ".combo-step-text", ".combo .btn", ".combo-note-text",
+  ".flow .step-label", ".flow .no", ".flow h3", ".flow p", ".warn p", ".buy-sub",
   ".faq summary", ".faq .body",
   ".snapshot-note p"
 ];
