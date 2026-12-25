@@ -210,57 +210,42 @@ body.editing .card{cursor:default}
 .combo h3{font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,46px);line-height:1.3;letter-spacing:.01em;margin:0 0 10px;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 .combo h3 .combo-hl{color:var(--gold2)}
 .combo p{color:#f0e6da;font-size:16.5px;margin:0;max-width:640px}
-/* numbered steps — one editorial serif language for the combo
-   banner (01-02-03) and the transaction flow (01-02-03-04):
-   a spaced STEP label, a large gold-gradient serif numeral with
-   the small line icon aligned beside it, then a hairline gold
-   rule centred on a tiny diamond. No medallions, boxes, cards,
-   or 3D extrusion — only faint column dividers and whitespace.
-   A sheen sweeps each numeral in sequence while a soft gloss
-   travels along its rule; hover lifts the whole step slightly. */
-.combo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:34px 0 0;padding:30px 0 8px;border-top:1px solid rgba(240,198,109,.24)}
-.combo-steps li,.flow li{position:relative;min-width:0;transition:transform .28s ease}
-.combo-steps li{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-areas:"label label label label" ". no icon ." "rule rule rule rule" "text text text text";align-items:center;align-content:start;justify-items:center;column-gap:16px;row-gap:9px;padding:10px 26px 8px;text-align:center}
-.combo-steps li+li{border-left:1px solid rgba(240,198,109,.15)}
-.combo-steps li:hover,.flow li:hover{transform:translateY(-3px)}
-.step-label{grid-area:label;max-width:100%;font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-size:12px;font-weight:700;line-height:1;letter-spacing:.38em;text-indent:.38em;text-transform:uppercase;color:rgba(240,198,109,.8);overflow-wrap:anywhere}
-.flow .step-label{justify-self:start;color:#a5761d;text-indent:0}
-@media (prefers-color-scheme:dark){.flow .step-label{color:rgba(240,198,109,.82)}}
-.combo-step-text{grid-area:text;font-weight:800;font-size:18px;letter-spacing:.13em;text-indent:.13em;line-height:1.55;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.38);overflow-wrap:break-word}
-/* the icon stands on its own — no disc or badge behind it */
-.step-icon{grid-area:icon;display:grid;place-items:center;width:34px;height:34px;color:var(--gold2);filter:drop-shadow(0 2px 8px rgba(240,198,109,.35));transition:transform .28s ease,color .28s ease,filter .28s ease}
-.step-icon svg{width:30px;height:30px;stroke-width:1.65}
-.flow .step-icon{justify-self:start;width:36px;height:36px;color:#b9821f;filter:drop-shadow(0 2px 7px rgba(185,130,31,.24))}
-.flow .step-icon svg{width:31px;height:31px}
-@media (prefers-color-scheme:dark){.flow .step-icon{color:var(--gold2);filter:drop-shadow(0 2px 8px rgba(240,198,109,.32))}}
-.combo-steps li:hover .step-icon,.flow li:hover .step-icon{transform:translateY(-2px);filter:drop-shadow(0 4px 12px rgba(240,198,109,.5))}
-/* hairline rule: gradient fading at both ends, a small diamond
-   at its centre, and a gloss that glides along the line */
-.step-rule{grid-area:rule;position:relative;width:min(172px,100%);height:1px;margin:9px 0 8px;background:linear-gradient(90deg,transparent,rgba(240,198,109,.48) 18%,rgba(240,198,109,.95) 50%,rgba(240,198,109,.48) 82%,transparent)}
-.flow .step-rule{width:100%;background:linear-gradient(90deg,transparent,rgba(185,130,31,.42) 16%,rgba(185,130,31,.9) 50%,rgba(185,130,31,.42) 84%,transparent)}
-@media (prefers-color-scheme:dark){.flow .step-rule{background:linear-gradient(90deg,transparent,rgba(240,198,109,.42) 16%,rgba(240,198,109,.9) 50%,rgba(240,198,109,.42) 84%,transparent)}}
-.step-rule::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:7px;height:7px;transform:translate(-50%,-50%) rotate(45deg);background:linear-gradient(135deg,#fff0b8 0%,#e9bd55 52%,#a8740f 100%);box-shadow:0 0 0 4px rgba(240,198,109,.08),0 0 13px rgba(217,164,65,.58)}
-.step-rule::after{content:"";position:absolute;left:0;top:0;width:28%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,248,214,.98),transparent);box-shadow:0 0 8px rgba(240,198,109,.85);opacity:0;transform:translateX(-125%);animation:rule-gloss 5.4s ease-in-out infinite;pointer-events:none}
-@keyframes rule-gloss{0%{transform:translateX(-125%);opacity:0}10%{opacity:1}38%{transform:translateX(465%);opacity:0}100%{transform:translateX(465%);opacity:0}}
-/* the numeral: large serif glyphs in a multi-stop gold gradient
-   with a soft halo and the sequential sheen travelling across */
-.combo-steps .no,.flow .no{grid-area:no;display:inline-block;font-family:"Noto Serif TC",Georgia,serif;font-weight:900;line-height:.94;letter-spacing:.015em;color:transparent;-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.92) 50%,transparent 60%),linear-gradient(180deg,#fff3c4 0%,#f6d47c 30%,#d9a441 58%,#9a6414 82%,#eec25e 100%);background-size:240% 100%,100% 100%;background-position:130% 0,0 0;animation:num-sheen 5.4s ease-in-out infinite;transition:filter .28s ease}
-.combo-steps .no{font-size:64px;filter:drop-shadow(0 3px 12px rgba(240,198,109,.34)) drop-shadow(0 2px 7px rgba(0,0,0,.42))}
-.flow .no{font-size:68px;filter:drop-shadow(0 3px 11px rgba(201,150,47,.30))}
-.combo-steps li:hover .no,.flow li:hover .no{filter:drop-shadow(0 5px 16px rgba(240,198,109,.5)) drop-shadow(0 2px 7px rgba(0,0,0,.28))}
-.combo-steps li:nth-child(2) .no,.flow li:nth-child(2) .no,.combo-steps li:nth-child(2) .step-rule::after,.flow li:nth-child(2) .step-rule::after{animation-delay:.55s}
-.combo-steps li:nth-child(3) .no,.flow li:nth-child(3) .no,.combo-steps li:nth-child(3) .step-rule::after,.flow li:nth-child(3) .step-rule::after{animation-delay:1.1s}
-.flow li:nth-child(4) .no,.flow li:nth-child(4) .step-rule::after{animation-delay:1.65s}
-@keyframes num-sheen{0%{background-position:130% 0,0 0}20%,100%{background-position:-130% 0,0 0}}
-body.editing .combo-steps li:hover,body.editing .flow li:hover,body.editing .combo-steps li:hover .step-icon,body.editing .flow li:hover .step-icon{transform:none}
-body.editing .combo-steps .no{color:var(--gold2);-webkit-text-fill-color:var(--gold2);background-image:none;filter:none}
-body.editing .flow .no{color:#9a6414;-webkit-text-fill-color:#9a6414;background-image:none;filter:none}
-@media (prefers-color-scheme:dark){body.editing .flow .no{color:var(--gold2);-webkit-text-fill-color:var(--gold2)}}
+/* numbered steps — compact capsule flow, one language for the
+   combo banner (1-2-3) and the transaction flow (1-2-3-4):
+   a small solid disc carrying the white numeral, a bold title
+   beside it, and a gold chevron linking each step to the next.
+   Small footprint, high contrast, readable at a glance. The
+   STEP label, line icon and hairline rule from the previous
+   design stay in the markup (the label remains click-to-edit
+   in editing mode) but no longer take visual space. A sheen
+   sweeps each disc in sequence; hover lifts the capsule. */
+.combo-steps{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;list-style:none;margin:20px 0 2px;padding:0}
+.combo-steps li,.flow li{position:relative;min-width:0;transition:transform .25s ease,border-color .25s ease,background-color .25s ease,box-shadow .25s ease}
+.combo-steps li{display:flex;align-items:center;gap:11px;background:rgba(5,9,18,.46);border:1.5px solid rgba(240,198,109,.7);border-radius:999px;padding:6px 19px 6px 6px;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 16px rgba(0,0,0,.30)}
+.combo-steps li:hover,.flow li:hover{transform:translateY(-2px)}
+.combo-steps li:hover{border-color:var(--gold2);background:rgba(5,9,18,.60)}
+/* gold chevron in the gap between steps */
+.combo-steps li+li::before,.flow li+li::before{content:"\203A";position:absolute;left:-22px;top:50%;transform:translateY(-54%);font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-size:27px;font-weight:700;line-height:1;color:var(--gold2);text-shadow:0 2px 8px rgba(0,0,0,.45);pointer-events:none}
+.step-label,.step-icon,.step-rule{display:none}
+.combo-step-text{font-weight:900;font-size:16.5px;letter-spacing:.05em;line-height:1.4;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.45);overflow-wrap:anywhere}
+/* the numeral disc: 34px solid gold gradient, white numeral */
+.combo-steps .no,.flow .no{grid-area:no;position:relative;overflow:hidden;flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-weight:700;font-size:17px;line-height:1;letter-spacing:.03em;color:#fff;text-shadow:0 1px 2px rgba(90,55,0,.65);background:linear-gradient(145deg,#f0c66d 0%,#d9a441 48%,#a8740f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 5px rgba(90,55,0,.45),0 3px 9px rgba(0,0,0,.35)}
+.combo-steps .no::after,.flow .no::after{content:"";position:absolute;top:-30%;bottom:-30%;left:0;width:55%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.75) 50%,transparent 100%);transform:translateX(-190%) skewX(-20deg);animation:disc-sheen 4.6s ease-in-out infinite;pointer-events:none}
+.combo-steps li:nth-child(2) .no::after,.flow li:nth-child(2) .no::after{animation-delay:.5s}
+.combo-steps li:nth-child(3) .no::after,.flow li:nth-child(3) .no::after{animation-delay:1s}
+.flow li:nth-child(4) .no::after{animation-delay:1.5s}
+@keyframes disc-sheen{0%{transform:translateX(-190%) skewX(-20deg)}22%,100%{transform:translateX(290%) skewX(-20deg)}}
+body.editing .combo-steps li:hover,body.editing .flow li:hover{transform:none}
+body.editing .combo-steps .no::after,body.editing .flow .no::after{animation:none;opacity:0}
+/* the STEP label is hidden in the compact design but stays
+   reachable for click-to-edit while editing */
+body.editing .step-label{display:block;position:absolute;top:-23px;left:10px;font-family:"Barlow Condensed","Noto Sans TC",sans-serif;font-size:12px;font-weight:700;line-height:1;letter-spacing:.3em;color:var(--gold2);white-space:nowrap}
+body.editing .flow .step-label{color:#a5761d}
+@media (prefers-color-scheme:dark){body.editing .flow .step-label{color:rgba(240,198,109,.85)}}
 @media (prefers-reduced-motion:reduce){
-  .combo-steps .no,.flow .no{animation:none;background-position:50% 0,0 0}
-  .step-rule::after{animation:none;opacity:0}
-  .combo-steps li,.flow li,.step-icon,.combo-steps .no,.flow .no{transition:none}
-  .combo-steps li:hover,.flow li:hover,.combo-steps li:hover .step-icon,.flow li:hover .step-icon{transform:none}
+  .combo-steps .no::after,.flow .no::after{animation:none;opacity:0}
+  .combo-steps li,.flow li{transition:none}
+  .combo-steps li:hover,.flow li:hover{transform:none}
 }
 .combo-action{position:relative;z-index:1;display:flex;flex-direction:column;gap:14px;align-items:stretch;max-width:270px}
 /* combo CTA — a polished gold plaque: layered metallic gradient,
@@ -288,16 +273,20 @@ body.editing .combo .btn::after{animation:none;opacity:0}
 /* merged: transaction flow + purchase notes — full site container
    width (.wrap), same left/right edges as every other section */
 .buy{max-width:none}
-/* the transaction flow speaks the same language on the light
-   ground: large serif numerals and hairline rules, separated
-   only by faint gold column dividers — no cards */
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:6px 0 40px;padding:14px 0 6px}
-.flow li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"label label" "no icon" "rule rule" "title title" "desc desc";align-items:center;align-content:start;justify-items:start;column-gap:16px;row-gap:9px;padding:12px 30px 10px 0;color:var(--text)}
-.flow li+li{border-left:1px solid color-mix(in srgb,var(--gold) 24%,transparent);padding-left:30px}
-.flow li:last-child{padding-right:0}
-.flow .step-rule{margin:10px 0 9px}
-.flow h3{grid-area:title;margin:0;font-size:20px;font-weight:900;line-height:1.45;letter-spacing:.035em;color:var(--text);overflow-wrap:break-word}
-.flow p{grid-area:desc;margin:0;color:var(--muted);font-size:14.5px;line-height:1.85;overflow-wrap:break-word}
+/* the transaction flow speaks the same capsule language on the
+   light ground: navy numeral disc + bold title on one compact
+   row, small description under it, gold chevrons between the
+   capsules — no tall numerals, no hairlines */
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;margin:4px 0 34px;padding:0}
+.flow li{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"no title" "desc desc";align-items:center;align-content:start;column-gap:11px;row-gap:10px;padding:16px 18px 18px;color:var(--text);background:var(--surface);border:1.5px solid color-mix(in srgb,var(--gold) 48%,var(--line));border-radius:20px;box-shadow:0 8px 22px rgba(10,17,32,.07)}
+.flow li:hover{border-color:var(--gold);box-shadow:0 12px 26px rgba(10,17,32,.11)}
+.flow li+li::before{top:33px;color:#b9821f;text-shadow:none}
+@media (prefers-color-scheme:dark){.flow li+li::before{color:var(--gold2)}}
+/* navy disc on the light ground; gold in dark mode for contrast */
+.flow .no{background:linear-gradient(145deg,#2c4676 0%,#16264a 55%,#0d1830 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -3px 5px rgba(0,0,0,.5),0 0 0 1.5px rgba(217,164,65,.75),0 3px 9px rgba(10,17,32,.30);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media (prefers-color-scheme:dark){.flow .no{background:linear-gradient(145deg,#f0c66d 0%,#d9a441 48%,#a8740f 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -3px 5px rgba(90,55,0,.45),0 3px 9px rgba(0,0,0,.45);text-shadow:0 1px 2px rgba(90,55,0,.65)}}
+.flow h3{grid-area:title;margin:0;font-size:17.5px;font-weight:900;line-height:1.4;letter-spacing:.03em;color:var(--text);overflow-wrap:break-word}
+.flow p{grid-area:desc;margin:0;color:var(--muted);font-size:13.5px;line-height:1.75;overflow-wrap:break-word}
 .buy .warn{margin:0 0 26px;padding:18px 20px}
 .buy-sub{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 12px}
 .buy .faq{max-width:none}
@@ -307,37 +296,24 @@ body.editing .combo .btn::after{animation:none;opacity:0}
   .combo{grid-template-columns:auto minmax(0,1fr);align-items:start}
   .combo-icon{margin-top:6px}
   .combo-action{grid-column:2;max-width:340px}
-  /* flow wraps to 2x2, dividers turning with the grid */
-  .flow{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:36px;padding-top:4px}
-  .flow li{padding:26px 30px 26px 0}
-  .flow li:nth-child(odd){border-left:0;padding-left:0;padding-right:30px}
-  .flow li:nth-child(even){border-left:1px solid color-mix(in srgb,var(--gold) 24%,transparent);padding-left:30px;padding-right:0}
-  .flow li:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--gold) 24%,transparent)}
+  /* flow wraps to 2x2; the chevron only links steps within a row */
+  .flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:32px}
+  .flow li:nth-child(odd)::before{display:none}
 }
 @media(max-width:720px){
   .combo-action{grid-column:auto}
-  /* both step lists stack vertically, left-aligned, separated
-     by faint horizontal hairlines */
-  .combo-steps{grid-template-columns:1fr;margin-top:26px;padding:10px 0 2px}
-  .combo-steps li{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"label label" "no icon" "rule rule" "text text";justify-items:start;text-align:left;padding:24px 2px 22px;row-gap:8px}
-  .combo-steps li:first-child{padding-top:10px}
-  .combo-steps li+li{border-left:0;border-top:1px solid rgba(240,198,109,.15)}
-  .combo-steps .step-label{text-indent:0}
-  .combo-steps .no{font-size:56px}
-  .combo-steps .step-icon{width:32px;height:32px}
-  .combo-steps .step-icon svg{width:28px;height:28px}
-  .combo-steps .step-rule{width:min(216px,100%);margin:8px 0 7px}
-  .combo-step-text{font-size:17px;letter-spacing:.1em;text-indent:0}
-  .flow{grid-template-columns:1fr;margin-bottom:34px;padding-top:2px}
-  .flow li,.flow li:nth-child(odd),.flow li:nth-child(even){border-left:0;padding:24px 2px 22px}
-  .flow li:first-child{padding-top:10px}
-  .flow li+li{border-top:1px solid color-mix(in srgb,var(--gold) 24%,transparent)}
-  .flow .no{font-size:58px}
-  .flow .step-icon{width:33px;height:33px}
-  .flow .step-icon svg{width:29px;height:29px}
-  .flow .step-rule{margin:8px 0 7px}
-  .flow h3{font-size:19px}
-  .flow p{font-size:14.5px;line-height:1.82}
+  /* both step lists stack vertically as compact capsules,
+     chevrons rotating to point down between them */
+  .combo-steps{flex-direction:column;align-items:stretch;gap:26px;margin-top:18px}
+  .combo-steps li{padding:6px 18px 6px 6px}
+  .combo-steps li+li::before{left:23px;top:-13px;transform:translate(-50%,-50%) rotate(90deg)}
+  .combo-step-text{font-size:16px}
+  .flow{grid-template-columns:1fr;gap:26px;margin-bottom:30px}
+  .flow li{padding:15px 16px 17px}
+  .flow li+li::before,.flow li:nth-child(odd)::before{display:block;left:33px;top:-13px;transform:translate(-50%,-50%) rotate(90deg)}
+  .flow li:first-child::before{display:none}
+  .flow h3{font-size:17px}
+  .flow p{font-size:13.5px;line-height:1.75}
 }
 .warn{display:flex;gap:16px;background:rgba(200,16,46,.07);border:1.5px solid rgba(200,16,46,.35);border-radius:var(--radius);padding:22px 24px;margin-top:22px;align-items:flex-start}
 .warn svg{flex:none;margin-top:2px}
