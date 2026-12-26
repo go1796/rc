@@ -1,1107 +1,1107 @@
 {
- "version": 1,
- "updated_at": "2026-12-26 06:46",
- "seller_rating": 145234,
- "snapshot_time": "2026-12-26 06:46",
- "options": {
-  "ios15": "艾斯大和、神避紅髮傑克、熾天使S蛇、七武海黑鬍子、劇場版紅髮傑克、炎帝薩波、捷風、光屬性白鬍子、基德和羅、綠鬼島獸型凱多、藍屬性龍凱多、覺醒羅布路基、綠尼卡魯夫、元帥赤犬、鬼島索隆、綠青雉、薩圖恩聖、五老星(妖怪蛇鳥)",
-  "iosBig": "熾天使S蛇、綠尼卡魯夫、鬼島索隆、真神大和{人獸}、艾斯大和、基德和羅、綠劇場版紅髮傑克、綠鬼島獸型凱多、藍屬性龍凱多、神避紅髮傑克、綠屬性羅傑、暗屬性羅傑、花魁阿莉、覺醒羅布路基、光屬性白鬍子、暗卡普、綠青雉、炎帝薩波、黃猿、元帥赤犬、捷風、光新四皇魯夫、薩圖恩聖、托拉法爾加•羅、暗四皇黑鬍子汀奇、五老星夜殘{馬骨}、索隆&香吉士、五老星(妖怪蛇鳥)、珠寶·波妮、五老星·雪帕德、五老星·托普曼、軍子宮",
-  "ios19": "熾天使S蛇、綠尼卡魯夫、鬼島索隆、真神大和{人獸}、艾斯大和、基德和羅、綠劇場版紅髮傑克、綠鬼島獸型凱多、藍屬性龍凱多、神避紅髮傑克、綠屬性羅傑、暗屬性羅傑、花魁阿莉、覺醒羅布路基、光屬性白鬍子、暗卡普、綠青雉、炎帝薩波、黃猿、元帥赤犬、捷風、光新四皇魯夫、薩圖恩聖、托拉法爾加•羅、暗四皇黑鬍子汀奇、五老星夜殘{馬骨}、索隆&香吉士、五老星(妖怪蛇鳥)、珠寶·波妮、五老星·雪帕德、五老星·托普曼",
-  "andNA": "綠劇場版紅髮傑克、七武海黑鬍子、光屬性白鬍子、綠鬼島獸型凱多、綠尼卡魯夫、鬼島索隆、艾斯大和、基德和羅、藍屬性龍凱多、神避紅髮傑克、綠屬性羅傑、暗屬性羅傑、覺醒羅布路基、綠青雉、元帥赤犬、熾天使S蛇、捷風、薩圖恩聖、炎帝薩波、五老星(妖怪蛇鳥)",
-  "andBig": "熾天使S蛇、藍屬性龍凱多、神避紅髮傑克、綠屬性羅傑、暗屬性羅傑、覺醒羅布路基、光屬性白鬍子、暗卡普、綠青雉、炎帝薩波、黃猿、元帥赤犬、捷風、光新四皇魯夫、薩圖恩聖、托拉法爾加•羅、暗四皇黑鬍子汀奇、五老星夜殘{馬骨}、索隆&香吉士、五老星(妖怪蛇鳥)、珠寶·波妮、五老星·雪帕德、五老星·托普曼、軍子宮",
-  "nb1": "黃猿、薩圖恩聖、炎帝薩波、暗屬性羅傑、神避紅髮傑克、覺醒羅布路基、熾天使S蛇、五老星(妖怪蛇鳥)、五老星·雪帕德、五老星·托普曼",
-  "nb2": "光新四皇魯夫、五老星夜殘{馬骨}、暗四皇黑鬍子汀奇、索隆&香吉士、珠寶·波妮、軍子宮",
-  "nb3": "黃猿、光新四皇魯夫、索隆&香吉士、暗四皇黑鬍子汀奇",
-  "nb4": "托拉法爾加•羅、黃猿、光新四皇魯夫、薩圖恩聖、神避紅髮傑克、炎帝薩波、暗卡普、索隆&香吉士",
-  "nb5": "托拉法爾加•羅、黃猿、薩圖恩聖、暗屬性羅傑、炎帝薩波、五老星夜殘{馬骨}、索隆&香吉士",
-  "nb6": "黃猿、暗卡普、五老星夜殘{馬骨}、暗屬性羅傑"
- },
- "products": [
-  {
-   "code": "BR0",
-   "platform": "A",
-   "category": "self",
-   "price": 200,
-   "content": "70~150個四五六星角色",
-   "gems": "5,000~6,000",
-   "shards": "1,800~2,000"
-  },
-  {
-   "code": "BR1",
-   "platform": "A",
-   "category": "self",
-   "price": 250,
-   "content": "70~150個四五六星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,400~3,000",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BR2",
-   "platform": "A",
-   "category": "self",
-   "price": 450,
-   "content": "150~200個四五六星角色",
-   "gems": "5,000~6,000",
-   "shards": "4,500~5,000",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BR3",
-   "platform": "A",
-   "category": "self",
-   "price": 350,
-   "content": "泳裝大媽+泳裝:娜美或波雅+35~60個六星角色",
-   "gems": "4,700~5,300",
-   "shards": "4,200~5,000"
-  },
-  {
-   "code": "BR4",
-   "platform": "A",
-   "category": "self",
-   "price": 1200,
-   "content": "泳裝大媽+泳裝:娜美或波雅+80~120個六星角色",
-   "gems": "4,700~5,300",
-   "shards": "8,600~9,600"
-  },
-  {
-   "code": "BRA1",
-   "platform": "A",
-   "category": "self",
-   "price": 400,
-   "content": "隨機1個超傳奇角+100~150個四五星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,700個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BRA2",
-   "platform": "A",
-   "category": "self",
-   "price": 600,
-   "content": "隨機2個超傳奇角+100~150個四五星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,700個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BRA3",
-   "platform": "A",
-   "category": "self",
-   "price": 800,
-   "content": "隨機3個超傳奇角+100~150個四五星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,700個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BRA4",
-   "platform": "A",
-   "category": "self",
-   "price": 1200,
-   "content": "隨機4個超傳奇角+100~150個四五星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,700個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BRB1",
-   "platform": "A",
-   "category": "self",
-   "price": 500,
-   "content": "隨機2個超傳奇角+泳裝:娜美或波雅+35~50個六星角色",
-   "gems": "4,600~5,000",
-   "shards": "4,300個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BRB2",
-   "platform": "A",
-   "category": "self",
-   "price": 650,
-   "content": "隨機3個超傳奇角+泳裝:娜美或波雅+35~50個六星角色",
-   "gems": "4,200~4,800",
-   "shards": "4,300個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BRB3",
-   "platform": "A",
-   "category": "self",
-   "price": 900,
-   "content": "隨機2個超傳奇角+泳裝:娜美或波雅+50~80個六星角色",
-   "gems": "4,600~5,000",
-   "shards": "7,100個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BRB4",
-   "platform": "A",
-   "category": "self",
-   "price": 1250,
-   "content": "隨機2個超傳奇角+泳裝:娜美或波雅+80~120個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BR8",
-   "platform": "I",
-   "category": "self",
-   "price": 200,
-   "content": "80~150個四五六星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,000~2,300"
-  },
-  {
-   "code": "BR9",
-   "platform": "I",
-   "category": "self",
-   "price": 250,
-   "content": "70~150個四五六星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,400~3,000",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BR10",
-   "platform": "I",
-   "category": "self",
-   "price": 1200,
-   "content": "40~60個六星角色+70~150個四五星角色",
-   "gems": "5,200~6,000",
-   "shards": "4,000~5,000",
-   "tag": "買5送1"
-  },
-  {
-   "code": "BR11",
-   "platform": "I",
-   "category": "self",
-   "price": 400,
-   "content": "隨機1個超傳奇角+100~150個四五星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,700個起"
-  },
-  {
-   "code": "BR12",
-   "platform": "I",
-   "category": "self",
-   "price": 600,
-   "content": "隨機2個超傳奇角+100~150個四五星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,700個起"
-  },
-  {
-   "code": "BR13",
-   "platform": "I",
-   "category": "self",
-   "price": 800,
-   "content": "隨機3個超傳奇角+100~150個四五星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,700個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BR14",
-   "platform": "I",
-   "category": "self",
-   "price": 1200,
-   "content": "隨機4個超傳奇角+100~150個四五星角色",
-   "gems": "5,000~6,000",
-   "shards": "2,700個起",
-   "tag": "促銷中"
-  },
-  {
-   "code": "BR15",
-   "platform": "I",
-   "category": "pick",
-   "price": 650,
-   "content": "１超傳奇《任選１個超傳奇》+60~100個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,200~2,600",
-   "tag": "熱賣款",
-   "options_key": "ios15"
-  },
-  {
-   "code": "BR16",
-   "platform": "I",
-   "category": "pick",
-   "price": 900,
-   "content": "３超傳奇《任選２個超傳奇+隨機１個超傳奇》",
-   "gems": "5,000~5,500",
-   "shards": "400~600",
-   "tag": "熱賣款",
-   "options_key": "iosBig"
-  },
-  {
-   "code": "BR17",
-   "platform": "I",
-   "category": "pick",
-   "price": 1100,
-   "content": "４超傳奇《任選２個超傳奇+隨機２個超傳奇》",
-   "gems": "5,000~5,500",
-   "shards": "400~600",
-   "tag": "熱賣款",
-   "options_key": "iosBig"
-  },
-  {
-   "code": "BR18",
-   "platform": "I",
-   "category": "pick",
-   "price": 1400,
-   "content": "２超傳奇《任選２個超傳奇》",
-   "gems": "5,000~5,500",
-   "shards": "1,750~2,000",
-   "tag": "熱賣款",
-   "options_key": "iosBig"
-  },
-  {
-   "code": "BR19",
-   "platform": "I",
-   "category": "pick",
-   "price": 700,
-   "content": "２超傳奇《任選１個超傳奇+隨機１個超傳奇》",
-   "gems": "5,000~5,500",
-   "shards": "2,700~3,500",
-   "tag": "熱賣款",
-   "options_key": "ios19"
-  },
-  {
-   "code": "BR20",
-   "platform": "I",
-   "category": "pick",
-   "price": 1800,
-   "content": "２超傳奇《任選２個超傳奇》",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800",
-   "tag": "熱賣款",
-   "options_key": "iosBig"
-  },
-  {
-   "code": "BR21",
-   "platform": "I",
-   "category": "pick",
-   "price": 2000,
-   "content": "３超傳奇《任選２個超傳奇+隨機１個超傳奇》",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800",
-   "tag": "熱賣款",
-   "options_key": "iosBig"
-  },
-  {
-   "code": "BRNA",
-   "platform": "A",
-   "category": "pick",
-   "price": 600,
-   "content": "１超傳奇《任選１個超傳奇》+0~20個六星角色+60~100個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,000~2,500",
-   "options_key": "andNA"
-  },
-  {
-   "code": "BRNB1",
-   "platform": "A",
-   "category": "pick",
-   "price": 700,
-   "content": "１超傳奇《任選１個超傳奇》+100~200個四五六星角色",
-   "gems": "5,000~5,500",
-   "shards": "3,800~4,600",
-   "tag": "熱賣款",
-   "options_key": "nb1"
-  },
-  {
-   "code": "BRNB2",
-   "platform": "A",
-   "category": "pick",
-   "price": 900,
-   "content": "１超傳奇《任選１個超傳奇》+150~200個四五六星角色",
-   "gems": "5,000~5,500",
-   "shards": "4,500~5,000",
-   "tag": "熱賣款",
-   "options_key": "nb2"
-  },
-  {
-   "code": "BRNB3",
-   "platform": "A",
-   "category": "pick",
-   "price": 950,
-   "content": "２超傳奇《任選１個超傳奇+綠青雉》+100~150個四五六星角色",
-   "gems": "4,500~5,000",
-   "shards": "3,800~4,600",
-   "tag": "熱賣款",
-   "options_key": "nb3"
-  },
-  {
-   "code": "BRNB4",
-   "platform": "A",
-   "category": "pick",
-   "price": 1200,
-   "content": "２超傳奇《任選１個超傳奇+暗四皇黑鬍子汀奇》+70~150個四五六星角色",
-   "gems": "5,000~5,500",
-   "shards": "4,200~5,000",
-   "tag": "熱賣款",
-   "options_key": "nb4"
-  },
-  {
-   "code": "BRNB5",
-   "platform": "A",
-   "category": "pick",
-   "price": 1200,
-   "content": "２超傳奇《任選１個超傳奇+暗卡普》+70~150個四五六星角色",
-   "gems": "5,000~5,500",
-   "shards": "4,500~5,000",
-   "tag": "熱賣款",
-   "options_key": "nb5"
-  },
-  {
-   "code": "BRNB6",
-   "platform": "A",
-   "category": "pick",
-   "price": 1300,
-   "content": "２超傳奇《任選１個超傳奇+光新四皇魯夫》+70~150個四五六星角色",
-   "gems": "5,000~5,500",
-   "shards": "4,200~5,000",
-   "tag": "熱賣款",
-   "options_key": "nb6"
-  },
-  {
-   "code": "BRND",
-   "platform": "A",
-   "category": "pick",
-   "price": 1300,
-   "content": "２超傳奇《任選１個超傳奇+隨機１個超傳奇》+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "6,300~7,300",
-   "tag": "頂級款",
-   "options_key": "andBig"
-  },
-  {
-   "code": "BRNE",
-   "platform": "A",
-   "category": "pick",
-   "price": 1500,
-   "content": "２超傳奇《任選２個超傳奇》+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "6,300~7,300",
-   "tag": "頂級款",
-   "options_key": "andBig"
-  },
-  {
-   "code": "BRNF",
-   "platform": "A",
-   "category": "pick",
-   "price": 1900,
-   "content": "３超傳奇《任選３個超傳奇》+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "6,300~7,300",
-   "tag": "頂級款",
-   "options_key": "andBig"
-  },
-  {
-   "code": "BRNG",
-   "platform": "A",
-   "category": "pick",
-   "price": 2500,
-   "content": "２超傳奇《任選２個超傳奇》+80~120個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500",
-   "tag": "旗艦款",
-   "options_key": "andBig"
-  },
-  {
-   "code": "BRNH",
-   "platform": "A",
-   "category": "pick",
-   "price": 2800,
-   "content": "３超傳奇《任選２個超傳奇+隨機１個超傳奇》+80~120個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500",
-   "tag": "旗艦款",
-   "options_key": "andBig"
-  },
-  {
-   "code": "BRNK",
-   "platform": "A",
-   "category": "pick",
-   "price": 3300,
-   "content": "４超傳奇《任選３個超傳奇+隨機１個超傳奇》+80~120個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500",
-   "tag": "旗艦款",
-   "options_key": "andBig"
-  },
-  {
-   "code": "BR22",
-   "platform": "I",
-   "category": "named",
-   "price": 4800,
-   "content": "３超傳奇【暗四皇黑鬍子汀奇+暗卡普+黃猿】+60~100個四星角色",
-   "gems": "5,100~5,600",
-   "shards": "2,800~3,300",
-   "tag": "無敵款"
-  },
-  {
-   "code": "BR23",
-   "platform": "I",
-   "category": "named",
-   "price": 2300,
-   "content": "２超傳奇【光新四皇魯夫+珠寶·波妮】+60~100個四星角色",
-   "gems": "5,100~5,600",
-   "shards": "2,800~3,300",
-   "tag": "無敵款"
-  },
-  {
-   "code": "BR24",
-   "platform": "I",
-   "category": "named",
-   "price": 2300,
-   "content": "２超傳奇【光新四皇魯夫+黃猿】+60~100個四星角色",
-   "gems": "5,100~5,600",
-   "shards": "2,800~3,300",
-   "tag": "無敵款"
-  },
-  {
-   "code": "BR26",
-   "platform": "I",
-   "category": "named",
-   "price": 400,
-   "content": "超傳奇【薩圖恩聖】+10~50個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "500~800"
-  },
-  {
-   "code": "BR27",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【暗卡普】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800"
-  },
-  {
-   "code": "BR28",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【暗屬性羅傑】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000"
-  },
-  {
-   "code": "BR29",
-   "platform": "I",
-   "category": "named",
-   "price": 650,
-   "content": "超傳奇【索隆&香吉士】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "1,700~2,000"
-  },
-  {
-   "code": "BR30",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【軍子宮】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000"
-  },
-  {
-   "code": "BR31",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【五老星·雪帕德】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000"
-  },
-  {
-   "code": "BR32",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【五老星·托普曼】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000"
-  },
-  {
-   "code": "BR33",
-   "platform": "I",
-   "category": "named",
-   "price": 400,
-   "content": "超傳奇【暗四皇黑鬍子汀奇】+10~50個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "800~1,000"
-  },
-  {
-   "code": "BR34",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【暗四皇黑鬍子汀奇】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "1,800~2,000"
-  },
-  {
-   "code": "BR35",
-   "platform": "I",
-   "category": "named",
-   "price": 400,
-   "content": "超傳奇【五老星夜殘{馬骨}】+10~50個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "500~800"
-  },
-  {
-   "code": "BR36",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【五老星夜殘{馬骨}】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800"
-  },
-  {
-   "code": "BR37",
-   "platform": "I",
-   "category": "named",
-   "price": 450,
-   "content": "超傳奇【夢想魯夫】+10~50個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "700~1,000"
-  },
-  {
-   "code": "BR38",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【夢想魯夫】+80~150個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800"
-  },
-  {
-   "code": "BR39",
-   "platform": "I",
-   "category": "named",
-   "price": 450,
-   "content": "超傳奇【珠寶·波妮】+10~50個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "400~600"
-  },
-  {
-   "code": "BR40",
-   "platform": "I",
-   "category": "named",
-   "price": 750,
-   "content": "超傳奇【珠寶·波妮】+70~150個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000"
-  },
-  {
-   "code": "BR41",
-   "platform": "I",
-   "category": "named",
-   "price": 400,
-   "content": "超傳奇【光新四皇魯夫】+10~50個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "600~800"
-  },
-  {
-   "code": "BR42",
-   "platform": "I",
-   "category": "named",
-   "price": 750,
-   "content": "超傳奇【光新四皇魯夫】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000"
-  },
-  {
-   "code": "BR43",
-   "platform": "I",
-   "category": "named",
-   "price": 400,
-   "content": "超傳奇【黃猿】+10~50個四星角色",
-   "gems": "5,000~5,500",
-   "shards": "600~800"
-  },
-  {
-   "code": "BR44",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【黃猿】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800"
-  },
-  {
-   "code": "BR45",
-   "platform": "I",
-   "category": "named",
-   "price": 400,
-   "content": "超傳奇【托拉法爾加•羅】+10~50個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "600~800"
-  },
-  {
-   "code": "BR46",
-   "platform": "I",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【托拉法爾加•羅】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800"
-  },
-  {
-   "code": "BRCQ1",
-   "platform": "A",
-   "category": "named",
-   "price": 650,
-   "content": "超傳奇【夢想魯夫】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,000~2,500"
-  },
-  {
-   "code": "BRCS1",
-   "platform": "A",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【軍子宮】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~3,000"
-  },
-  {
-   "code": "BRCS2",
-   "platform": "A",
-   "category": "named",
-   "price": 1100,
-   "content": "超傳奇【軍子宮】+50~80個六星角色",
-   "gems": "4,700~5,300",
-   "shards": "6,500~7,500"
-  },
-  {
-   "code": "BRCS3",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【軍子宮】+80~120個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500"
-  },
-  {
-   "code": "BRCX1",
-   "platform": "A",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【五老星·雪帕德】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~3,000"
-  },
-  {
-   "code": "BRCX2",
-   "platform": "A",
-   "category": "named",
-   "price": 1300,
-   "content": "超傳奇【五老星·雪帕德】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500"
-  },
-  {
-   "code": "BRCY1",
-   "platform": "A",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【五老星·托普曼】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,800"
-  },
-  {
-   "code": "BRCY2",
-   "platform": "A",
-   "category": "named",
-   "price": 1300,
-   "content": "超傳奇【五老星·托普曼】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500"
-  },
-  {
-   "code": "BRCR1",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【五老星(妖怪蛇鳥)】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCN1",
-   "platform": "A",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【索隆&香吉士】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "1,700~2,000"
-  },
-  {
-   "code": "BRCN2",
-   "platform": "A",
-   "category": "named",
-   "price": 1100,
-   "content": "超傳奇【索隆&香吉士+綠青雉】+35~50個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "6,800~7,800"
-  },
-  {
-   "code": "BRCN3",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【索隆&香吉士】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCT1",
-   "platform": "A",
-   "category": "named",
-   "price": 750,
-   "content": "超傳奇【珠寶·波妮】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,800"
-  },
-  {
-   "code": "BRCT2",
-   "platform": "A",
-   "category": "named",
-   "price": 1100,
-   "content": "超傳奇【珠寶·波妮+綠青雉】+50~80個六星角色",
-   "gems": "4,600~5,200",
-   "shards": "6,600~7,600"
-  },
-  {
-   "code": "BRCT3",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【珠寶·波妮】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCA1",
-   "platform": "A",
-   "category": "named",
-   "price": 750,
-   "content": "超傳奇【光新四皇魯夫】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,800"
-  },
-  {
-   "code": "BRCA2",
-   "platform": "A",
-   "category": "named",
-   "price": 950,
-   "content": "超傳奇【光新四皇魯夫】+35~50個六星角色",
-   "gems": "4,700~5,500",
-   "shards": "6,600~7,600"
-  },
-  {
-   "code": "BRCA3",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【光新四皇魯夫】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCB1",
-   "platform": "A",
-   "category": "named",
-   "price": 750,
-   "content": "超傳奇【暗四皇黑鬍子汀奇】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,800"
-  },
-  {
-   "code": "BRCB2",
-   "platform": "A",
-   "category": "named",
-   "price": 950,
-   "content": "超傳奇【暗四皇黑鬍子汀奇】+35~50個六星角色",
-   "gems": "4,700~5,500",
-   "shards": "6,800~7,800"
-  },
-  {
-   "code": "BRCB3",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【暗四皇黑鬍子汀奇】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCC1",
-   "platform": "A",
-   "category": "named",
-   "price": 750,
-   "content": "超傳奇【五老星夜殘{馬骨}】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800"
-  },
-  {
-   "code": "BRCC2",
-   "platform": "A",
-   "category": "named",
-   "price": 1100,
-   "content": "超傳奇【五老星夜殘{馬骨}】+35~50個六星角色",
-   "gems": "4,600~5,000",
-   "shards": "6,000~7,000"
-  },
-  {
-   "code": "BRCC3",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【五老星夜殘{馬骨}】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCD1",
-   "platform": "A",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【黃猿】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,100~2,500"
-  },
-  {
-   "code": "BRCD2",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【黃猿】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCE1",
-   "platform": "A",
-   "category": "named",
-   "price": 950,
-   "content": "超傳奇【薩圖恩聖】+35~50個六星角色",
-   "gems": "4,800~5,500",
-   "shards": "6,500~7,500"
-  },
-  {
-   "code": "BRCE2",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【薩圖恩聖】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500"
-  },
-  {
-   "code": "BRCF1",
-   "platform": "A",
-   "category": "named",
-   "price": 700,
-   "content": "超傳奇【托拉法爾加•羅】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,000~2,500"
-  },
-  {
-   "code": "BRCF2",
-   "platform": "A",
-   "category": "named",
-   "price": 950,
-   "content": "超傳奇【托拉法爾加•羅】+35~50個六星角色",
-   "gems": "4,700~5,500",
-   "shards": "6,600~7,600"
-  },
-  {
-   "code": "BRCF3",
-   "platform": "A",
-   "category": "named",
-   "price": 1400,
-   "content": "超傳奇【托拉法爾加•羅】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500"
-  },
-  {
-   "code": "BRCG1",
-   "platform": "A",
-   "category": "named",
-   "price": 950,
-   "content": "超傳奇【炎帝薩波】+35~50個六星角色",
-   "gems": "4,700~5,500",
-   "shards": "6,700~7,700"
-  },
-  {
-   "code": "BRCG2",
-   "platform": "A",
-   "category": "named",
-   "price": 1300,
-   "content": "超傳奇【炎帝薩波】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCJ1",
-   "platform": "A",
-   "category": "named",
-   "price": 750,
-   "content": "超傳奇【暗卡普】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,800"
-  },
-  {
-   "code": "BRCJ2",
-   "platform": "A",
-   "category": "named",
-   "price": 1300,
-   "content": "超傳奇【暗卡普】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,000~9,000"
-  },
-  {
-   "code": "BRCP1",
-   "platform": "A",
-   "category": "named",
-   "price": 1300,
-   "content": "超傳奇【覺醒羅布路基】+50~80個六星角色",
-   "gems": "4,500~5,000",
-   "shards": "8,300~9,500"
-  },
-  {
-   "code": "BR50",
-   "platform": "I",
-   "category": "limited",
-   "price": 1700,
-   "content": "超傳奇【五老星夜殘{馬骨}+珠寶·波妮】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000",
-   "tag": "限量"
-  },
-  {
-   "code": "BR51",
-   "platform": "I",
-   "category": "limited",
-   "price": 1600,
-   "content": "超傳奇【薩圖恩聖+暗四皇黑鬍子汀奇】+3~20個六星角色+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000",
-   "tag": "限量"
-  },
-  {
-   "code": "BR52",
-   "platform": "I",
-   "category": "limited",
-   "price": 1700,
-   "content": "超傳奇【軍子宮+五老星·雪帕德】+3~20個六星角色+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,500~3,000",
-   "tag": "限量"
-  },
-  {
-   "code": "BR53",
-   "platform": "I",
-   "category": "limited",
-   "price": 1500,
-   "content": "超傳奇【暗四皇黑鬍子汀奇+珠寶·波妮】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "1,700~2,000",
-   "tag": "限量"
-  },
-  {
-   "code": "BR54",
-   "platform": "I",
-   "category": "limited",
-   "price": 1500,
-   "content": "超傳奇【索隆&香吉士+托拉法爾加•羅】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "1,800~2,200",
-   "tag": "限量"
-  },
-  {
-   "code": "BR55",
-   "platform": "I",
-   "category": "limited",
-   "price": 1800,
-   "content": "超傳奇【暗四皇黑鬍子汀奇+綠尼卡魯夫+光屬性白鬍子】+3~20個六星角色+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,750~3,200",
-   "tag": "限量"
-  },
-  {
-   "code": "BR56",
-   "platform": "I",
-   "category": "limited",
-   "price": 2000,
-   "content": "超傳奇【索隆&香吉士+珠寶·波妮+捷風】+3~20個六星角色+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800",
-   "tag": "限量"
-  },
-  {
-   "code": "BR57",
-   "platform": "I",
-   "category": "limited",
-   "price": 2000,
-   "content": "超傳奇【珠寶·波妮+元帥赤犬+光屬性白鬍子】+3~20個六星角色+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,800~3,200",
-   "tag": "限量"
-  },
-  {
-   "code": "BRDA",
-   "platform": "A",
-   "category": "limited",
-   "price": 1800,
-   "content": "超傳奇【光新四皇魯夫+暗四皇黑鬍子汀奇】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,600",
-   "tag": "限量"
-  },
-  {
-   "code": "BRDB",
-   "platform": "A",
-   "category": "limited",
-   "price": 1700,
-   "content": "超傳奇【光新四皇魯夫+薩圖恩聖】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,600",
-   "tag": "限量"
-  },
-  {
-   "code": "BRDC",
-   "platform": "A",
-   "category": "limited",
-   "price": 2000,
-   "content": "超傳奇【光新四皇魯夫+暗四皇黑鬍子汀奇+覺醒羅布路基】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,400~2,800",
-   "tag": "限量"
-  },
-  {
-   "code": "BRDD",
-   "platform": "A",
-   "category": "limited",
-   "price": 2200,
-   "content": "超傳奇【索隆&香吉士+暗四皇黑鬍子汀奇+五老星(妖怪蛇鳥)】+60~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,800",
-   "tag": "限量"
-  },
-  {
-   "code": "BRDE",
-   "platform": "A",
-   "category": "limited",
-   "price": 2200,
-   "content": "超傳奇【珠寶·波妮+暗四皇黑鬍子汀奇+藍屬性斷臂紅髮】+70~150個四五星角色",
-   "gems": "5,000~5,500",
-   "shards": "2,300~2,800",
-   "tag": "限量"
-  }
- ]
+  "version": 1,
+  "updated_at": "2026-12-26 14:55",
+  "seller_rating": 145255,
+  "snapshot_time": "2026-12-26 14:55",
+  "options": {
+    "ios15": "艾斯大和、神避紅髮傑克、熾天使S蛇、七武海黑鬍子、劇場版紅髮傑克、炎帝薩波、捷風、光屬性白鬍子、基德和羅、綠鬼島獸型凱多、藍屬性龍凱多、覺醒羅布路基、綠尼卡魯夫、元帥赤犬、鬼島索隆、綠青雉、薩圖恩聖、五老星(妖怪蛇鳥)",
+    "iosBig": "熾天使S蛇、綠尼卡魯夫、鬼島索隆、真神大和{人獸}、艾斯大和、基德和羅、綠劇場版紅髮傑克、綠鬼島獸型凱多、藍屬性龍凱多、神避紅髮傑克、綠屬性羅傑、暗屬性羅傑、花魁阿莉、覺醒羅布路基、光屬性白鬍子、暗卡普、綠青雉、炎帝薩波、黃猿、元帥赤犬、捷風、光新四皇魯夫、薩圖恩聖、托拉法爾加•羅、暗四皇黑鬍子汀奇、五老星夜殘{馬骨}、索隆&香吉士、五老星(妖怪蛇鳥)、珠寶·波妮、五老星·雪帕德、五老星·托普曼、軍子宮",
+    "ios19": "熾天使S蛇、綠尼卡魯夫、鬼島索隆、真神大和{人獸}、艾斯大和、基德和羅、綠劇場版紅髮傑克、綠鬼島獸型凱多、藍屬性龍凱多、神避紅髮傑克、綠屬性羅傑、暗屬性羅傑、花魁阿莉、覺醒羅布路基、光屬性白鬍子、暗卡普、綠青雉、炎帝薩波、黃猿、元帥赤犬、捷風、光新四皇魯夫、薩圖恩聖、托拉法爾加•羅、暗四皇黑鬍子汀奇、五老星夜殘{馬骨}、索隆&香吉士、五老星(妖怪蛇鳥)、珠寶·波妮、五老星·雪帕德、五老星·托普曼",
+    "andNA": "綠劇場版紅髮傑克、七武海黑鬍子、光屬性白鬍子、綠鬼島獸型凱多、綠尼卡魯夫、鬼島索隆、艾斯大和、基德和羅、藍屬性龍凱多、神避紅髮傑克、綠屬性羅傑、暗屬性羅傑、覺醒羅布路基、綠青雉、元帥赤犬、熾天使S蛇、捷風、薩圖恩聖、炎帝薩波、五老星(妖怪蛇鳥)",
+    "andBig": "熾天使S蛇、藍屬性龍凱多、神避紅髮傑克、綠屬性羅傑、暗屬性羅傑、覺醒羅布路基、光屬性白鬍子、暗卡普、綠青雉、炎帝薩波、黃猿、元帥赤犬、捷風、光新四皇魯夫、薩圖恩聖、托拉法爾加•羅、暗四皇黑鬍子汀奇、五老星夜殘{馬骨}、索隆&香吉士、五老星(妖怪蛇鳥)、珠寶·波妮、五老星·雪帕德、五老星·托普曼、軍子宮",
+    "nb1": "黃猿、薩圖恩聖、炎帝薩波、暗屬性羅傑、神避紅髮傑克、覺醒羅布路基、熾天使S蛇、五老星(妖怪蛇鳥)、五老星·雪帕德、五老星·托普曼",
+    "nb2": "光新四皇魯夫、五老星夜殘{馬骨}、暗四皇黑鬍子汀奇、索隆&香吉士、珠寶·波妮、軍子宮",
+    "nb3": "黃猿、光新四皇魯夫、索隆&香吉士、暗四皇黑鬍子汀奇",
+    "nb4": "托拉法爾加•羅、黃猿、光新四皇魯夫、薩圖恩聖、神避紅髮傑克、炎帝薩波、暗卡普、索隆&香吉士",
+    "nb5": "托拉法爾加•羅、黃猿、薩圖恩聖、暗屬性羅傑、炎帝薩波、五老星夜殘{馬骨}、索隆&香吉士",
+    "nb6": "黃猿、暗卡普、五老星夜殘{馬骨}、暗屬性羅傑"
+  },
+  "products": [
+    {
+      "code": "BR0",
+      "platform": "A",
+      "category": "self",
+      "price": 200,
+      "content": "70~150個四五六星角色",
+      "gems": "5,000~6,000",
+      "shards": "1,800~2,000"
+    },
+    {
+      "code": "BR1",
+      "platform": "A",
+      "category": "self",
+      "price": 250,
+      "content": "70~150個四五六星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,400~3,000",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BR2",
+      "platform": "A",
+      "category": "self",
+      "price": 450,
+      "content": "150~200個四五六星角色",
+      "gems": "5,000~6,000",
+      "shards": "4,500~5,000",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BR3",
+      "platform": "A",
+      "category": "self",
+      "price": 350,
+      "content": "泳裝大媽+泳裝:娜美或波雅+35~60個六星角色",
+      "gems": "4,700~5,300",
+      "shards": "4,200~5,000"
+    },
+    {
+      "code": "BR4",
+      "platform": "A",
+      "category": "self",
+      "price": 1200,
+      "content": "泳裝大媽+泳裝:娜美或波雅+80~120個六星角色",
+      "gems": "4,700~5,300",
+      "shards": "8,600~9,600"
+    },
+    {
+      "code": "BRA1",
+      "platform": "A",
+      "category": "self",
+      "price": 400,
+      "content": "隨機1個超傳奇角+100~150個四五星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,700個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BRA2",
+      "platform": "A",
+      "category": "self",
+      "price": 600,
+      "content": "隨機2個超傳奇角+100~150個四五星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,700個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BRA3",
+      "platform": "A",
+      "category": "self",
+      "price": 800,
+      "content": "隨機3個超傳奇角+100~150個四五星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,700個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BRA4",
+      "platform": "A",
+      "category": "self",
+      "price": 1200,
+      "content": "隨機4個超傳奇角+100~150個四五星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,700個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BRB1",
+      "platform": "A",
+      "category": "self",
+      "price": 500,
+      "content": "隨機2個超傳奇角+泳裝:娜美或波雅+35~50個六星角色",
+      "gems": "4,600~5,000",
+      "shards": "4,300個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BRB2",
+      "platform": "A",
+      "category": "self",
+      "price": 650,
+      "content": "隨機3個超傳奇角+泳裝:娜美或波雅+35~50個六星角色",
+      "gems": "4,200~4,800",
+      "shards": "4,300個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BRB3",
+      "platform": "A",
+      "category": "self",
+      "price": 900,
+      "content": "隨機2個超傳奇角+泳裝:娜美或波雅+50~80個六星角色",
+      "gems": "4,600~5,000",
+      "shards": "7,100個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BRB4",
+      "platform": "A",
+      "category": "self",
+      "price": 1250,
+      "content": "隨機2個超傳奇角+泳裝:娜美或波雅+80~120個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BR8",
+      "platform": "I",
+      "category": "self",
+      "price": 200,
+      "content": "80~150個四五六星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,000~2,300"
+    },
+    {
+      "code": "BR9",
+      "platform": "I",
+      "category": "self",
+      "price": 250,
+      "content": "70~150個四五六星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,400~3,000",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BR10",
+      "platform": "I",
+      "category": "self",
+      "price": 1200,
+      "content": "40~60個六星角色+70~150個四五星角色",
+      "gems": "5,200~6,000",
+      "shards": "4,000~5,000",
+      "tag": "買5送1"
+    },
+    {
+      "code": "BR11",
+      "platform": "I",
+      "category": "self",
+      "price": 400,
+      "content": "隨機1個超傳奇角+100~150個四五星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,700個起"
+    },
+    {
+      "code": "BR12",
+      "platform": "I",
+      "category": "self",
+      "price": 600,
+      "content": "隨機2個超傳奇角+100~150個四五星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,700個起"
+    },
+    {
+      "code": "BR13",
+      "platform": "I",
+      "category": "self",
+      "price": 800,
+      "content": "隨機3個超傳奇角+100~150個四五星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,700個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BR14",
+      "platform": "I",
+      "category": "self",
+      "price": 1200,
+      "content": "隨機4個超傳奇角+100~150個四五星角色",
+      "gems": "5,000~6,000",
+      "shards": "2,700個起",
+      "tag": "促銷中"
+    },
+    {
+      "code": "BR15",
+      "platform": "I",
+      "category": "pick",
+      "price": 650,
+      "content": "１超傳奇《任選１個超傳奇》+60~100個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,200~2,600",
+      "tag": "熱賣款",
+      "options_key": "ios15"
+    },
+    {
+      "code": "BR16",
+      "platform": "I",
+      "category": "pick",
+      "price": 900,
+      "content": "３超傳奇《任選２個超傳奇+隨機１個超傳奇》",
+      "gems": "5,000~5,500",
+      "shards": "400~600",
+      "tag": "熱賣款",
+      "options_key": "iosBig"
+    },
+    {
+      "code": "BR17",
+      "platform": "I",
+      "category": "pick",
+      "price": 1100,
+      "content": "４超傳奇《任選２個超傳奇+隨機２個超傳奇》",
+      "gems": "5,000~5,500",
+      "shards": "400~600",
+      "tag": "熱賣款",
+      "options_key": "iosBig"
+    },
+    {
+      "code": "BR18",
+      "platform": "I",
+      "category": "pick",
+      "price": 1400,
+      "content": "２超傳奇《任選２個超傳奇》",
+      "gems": "5,000~5,500",
+      "shards": "1,750~2,000",
+      "tag": "熱賣款",
+      "options_key": "iosBig"
+    },
+    {
+      "code": "BR19",
+      "platform": "I",
+      "category": "pick",
+      "price": 700,
+      "content": "２超傳奇《任選１個超傳奇+隨機１個超傳奇》",
+      "gems": "5,000~5,500",
+      "shards": "2,700~3,500",
+      "tag": "熱賣款",
+      "options_key": "ios19"
+    },
+    {
+      "code": "BR20",
+      "platform": "I",
+      "category": "pick",
+      "price": 1800,
+      "content": "２超傳奇《任選２個超傳奇》",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800",
+      "tag": "熱賣款",
+      "options_key": "iosBig"
+    },
+    {
+      "code": "BR21",
+      "platform": "I",
+      "category": "pick",
+      "price": 2000,
+      "content": "３超傳奇《任選２個超傳奇+隨機１個超傳奇》",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800",
+      "tag": "熱賣款",
+      "options_key": "iosBig"
+    },
+    {
+      "code": "BRNA",
+      "platform": "A",
+      "category": "pick",
+      "price": 600,
+      "content": "１超傳奇《任選１個超傳奇》+0~20個六星角色+60~100個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,000~2,500",
+      "options_key": "andNA"
+    },
+    {
+      "code": "BRNB1",
+      "platform": "A",
+      "category": "pick",
+      "price": 700,
+      "content": "１超傳奇《任選１個超傳奇》+100~200個四五六星角色",
+      "gems": "5,000~5,500",
+      "shards": "3,800~4,600",
+      "tag": "熱賣款",
+      "options_key": "nb1"
+    },
+    {
+      "code": "BRNB2",
+      "platform": "A",
+      "category": "pick",
+      "price": 900,
+      "content": "１超傳奇《任選１個超傳奇》+150~200個四五六星角色",
+      "gems": "5,000~5,500",
+      "shards": "4,500~5,000",
+      "tag": "熱賣款",
+      "options_key": "nb2"
+    },
+    {
+      "code": "BRNB3",
+      "platform": "A",
+      "category": "pick",
+      "price": 950,
+      "content": "２超傳奇《任選１個超傳奇+綠青雉》+100~150個四五六星角色",
+      "gems": "4,500~5,000",
+      "shards": "3,800~4,600",
+      "tag": "熱賣款",
+      "options_key": "nb3"
+    },
+    {
+      "code": "BRNB4",
+      "platform": "A",
+      "category": "pick",
+      "price": 1200,
+      "content": "２超傳奇《任選１個超傳奇+暗四皇黑鬍子汀奇》+70~150個四五六星角色",
+      "gems": "5,000~5,500",
+      "shards": "4,200~5,000",
+      "tag": "熱賣款",
+      "options_key": "nb4"
+    },
+    {
+      "code": "BRNB5",
+      "platform": "A",
+      "category": "pick",
+      "price": 1200,
+      "content": "２超傳奇《任選１個超傳奇+暗卡普》+70~150個四五六星角色",
+      "gems": "5,000~5,500",
+      "shards": "4,500~5,000",
+      "tag": "熱賣款",
+      "options_key": "nb5"
+    },
+    {
+      "code": "BRNB6",
+      "platform": "A",
+      "category": "pick",
+      "price": 1300,
+      "content": "２超傳奇《任選１個超傳奇+光新四皇魯夫》+70~150個四五六星角色",
+      "gems": "5,000~5,500",
+      "shards": "4,200~5,000",
+      "tag": "熱賣款",
+      "options_key": "nb6"
+    },
+    {
+      "code": "BRND",
+      "platform": "A",
+      "category": "pick",
+      "price": 1300,
+      "content": "２超傳奇《任選１個超傳奇+隨機１個超傳奇》+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "6,300~7,300",
+      "tag": "頂級款",
+      "options_key": "andBig"
+    },
+    {
+      "code": "BRNE",
+      "platform": "A",
+      "category": "pick",
+      "price": 1500,
+      "content": "２超傳奇《任選２個超傳奇》+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "6,300~7,300",
+      "tag": "頂級款",
+      "options_key": "andBig"
+    },
+    {
+      "code": "BRNF",
+      "platform": "A",
+      "category": "pick",
+      "price": 1900,
+      "content": "３超傳奇《任選３個超傳奇》+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "6,300~7,300",
+      "tag": "頂級款",
+      "options_key": "andBig"
+    },
+    {
+      "code": "BRNG",
+      "platform": "A",
+      "category": "pick",
+      "price": 2500,
+      "content": "２超傳奇《任選２個超傳奇》+80~120個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500",
+      "tag": "旗艦款",
+      "options_key": "andBig"
+    },
+    {
+      "code": "BRNH",
+      "platform": "A",
+      "category": "pick",
+      "price": 2800,
+      "content": "３超傳奇《任選２個超傳奇+隨機１個超傳奇》+80~120個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500",
+      "tag": "旗艦款",
+      "options_key": "andBig"
+    },
+    {
+      "code": "BRNK",
+      "platform": "A",
+      "category": "pick",
+      "price": 3300,
+      "content": "４超傳奇《任選３個超傳奇+隨機１個超傳奇》+80~120個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500",
+      "tag": "旗艦款",
+      "options_key": "andBig"
+    },
+    {
+      "code": "BR22",
+      "platform": "I",
+      "category": "named",
+      "price": 4800,
+      "content": "３超傳奇【暗四皇黑鬍子汀奇+暗卡普+黃猿】+60~100個四星角色",
+      "gems": "5,100~5,600",
+      "shards": "2,800~3,300",
+      "tag": "無敵款"
+    },
+    {
+      "code": "BR23",
+      "platform": "I",
+      "category": "named",
+      "price": 2300,
+      "content": "２超傳奇【光新四皇魯夫+珠寶·波妮】+60~100個四星角色",
+      "gems": "5,100~5,600",
+      "shards": "2,800~3,300",
+      "tag": "無敵款"
+    },
+    {
+      "code": "BR24",
+      "platform": "I",
+      "category": "named",
+      "price": 2300,
+      "content": "２超傳奇【光新四皇魯夫+黃猿】+60~100個四星角色",
+      "gems": "5,100~5,600",
+      "shards": "2,800~3,300",
+      "tag": "無敵款"
+    },
+    {
+      "code": "BR26",
+      "platform": "I",
+      "category": "named",
+      "price": 400,
+      "content": "超傳奇【薩圖恩聖】+10~50個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "500~800"
+    },
+    {
+      "code": "BR27",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【暗卡普】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800"
+    },
+    {
+      "code": "BR28",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【暗屬性羅傑】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000"
+    },
+    {
+      "code": "BR29",
+      "platform": "I",
+      "category": "named",
+      "price": 650,
+      "content": "超傳奇【索隆&香吉士】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "1,700~2,000"
+    },
+    {
+      "code": "BR30",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【軍子宮】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000"
+    },
+    {
+      "code": "BR31",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【五老星·雪帕德】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000"
+    },
+    {
+      "code": "BR32",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【五老星·托普曼】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000"
+    },
+    {
+      "code": "BR33",
+      "platform": "I",
+      "category": "named",
+      "price": 400,
+      "content": "超傳奇【暗四皇黑鬍子汀奇】+10~50個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "800~1,000"
+    },
+    {
+      "code": "BR34",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【暗四皇黑鬍子汀奇】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "1,800~2,000"
+    },
+    {
+      "code": "BR35",
+      "platform": "I",
+      "category": "named",
+      "price": 400,
+      "content": "超傳奇【五老星夜殘{馬骨}】+10~50個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "500~800"
+    },
+    {
+      "code": "BR36",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【五老星夜殘{馬骨}】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800"
+    },
+    {
+      "code": "BR37",
+      "platform": "I",
+      "category": "named",
+      "price": 450,
+      "content": "超傳奇【夢想魯夫】+10~50個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "700~1,000"
+    },
+    {
+      "code": "BR38",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【夢想魯夫】+80~150個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800"
+    },
+    {
+      "code": "BR39",
+      "platform": "I",
+      "category": "named",
+      "price": 450,
+      "content": "超傳奇【珠寶·波妮】+10~50個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "400~600"
+    },
+    {
+      "code": "BR40",
+      "platform": "I",
+      "category": "named",
+      "price": 750,
+      "content": "超傳奇【珠寶·波妮】+70~150個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000"
+    },
+    {
+      "code": "BR41",
+      "platform": "I",
+      "category": "named",
+      "price": 400,
+      "content": "超傳奇【光新四皇魯夫】+10~50個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "600~800"
+    },
+    {
+      "code": "BR42",
+      "platform": "I",
+      "category": "named",
+      "price": 750,
+      "content": "超傳奇【光新四皇魯夫】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000"
+    },
+    {
+      "code": "BR43",
+      "platform": "I",
+      "category": "named",
+      "price": 400,
+      "content": "超傳奇【黃猿】+10~50個四星角色",
+      "gems": "5,000~5,500",
+      "shards": "600~800"
+    },
+    {
+      "code": "BR44",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【黃猿】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800"
+    },
+    {
+      "code": "BR45",
+      "platform": "I",
+      "category": "named",
+      "price": 400,
+      "content": "超傳奇【托拉法爾加•羅】+10~50個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "600~800"
+    },
+    {
+      "code": "BR46",
+      "platform": "I",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【托拉法爾加•羅】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800"
+    },
+    {
+      "code": "BRCQ1",
+      "platform": "A",
+      "category": "named",
+      "price": 650,
+      "content": "超傳奇【夢想魯夫】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,000~2,500"
+    },
+    {
+      "code": "BRCS1",
+      "platform": "A",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【軍子宮】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~3,000"
+    },
+    {
+      "code": "BRCS2",
+      "platform": "A",
+      "category": "named",
+      "price": 1100,
+      "content": "超傳奇【軍子宮】+50~80個六星角色",
+      "gems": "4,700~5,300",
+      "shards": "6,500~7,500"
+    },
+    {
+      "code": "BRCS3",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【軍子宮】+80~120個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500"
+    },
+    {
+      "code": "BRCX1",
+      "platform": "A",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【五老星·雪帕德】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~3,000"
+    },
+    {
+      "code": "BRCX2",
+      "platform": "A",
+      "category": "named",
+      "price": 1300,
+      "content": "超傳奇【五老星·雪帕德】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500"
+    },
+    {
+      "code": "BRCY1",
+      "platform": "A",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【五老星·托普曼】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,800"
+    },
+    {
+      "code": "BRCY2",
+      "platform": "A",
+      "category": "named",
+      "price": 1300,
+      "content": "超傳奇【五老星·托普曼】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500"
+    },
+    {
+      "code": "BRCR1",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【五老星(妖怪蛇鳥)】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCN1",
+      "platform": "A",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【索隆&香吉士】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "1,700~2,000"
+    },
+    {
+      "code": "BRCN2",
+      "platform": "A",
+      "category": "named",
+      "price": 1100,
+      "content": "超傳奇【索隆&香吉士+綠青雉】+35~50個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "6,800~7,800"
+    },
+    {
+      "code": "BRCN3",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【索隆&香吉士】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCT1",
+      "platform": "A",
+      "category": "named",
+      "price": 750,
+      "content": "超傳奇【珠寶·波妮】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,800"
+    },
+    {
+      "code": "BRCT2",
+      "platform": "A",
+      "category": "named",
+      "price": 1100,
+      "content": "超傳奇【珠寶·波妮+綠青雉】+50~80個六星角色",
+      "gems": "4,600~5,200",
+      "shards": "6,600~7,600"
+    },
+    {
+      "code": "BRCT3",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【珠寶·波妮】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCA1",
+      "platform": "A",
+      "category": "named",
+      "price": 750,
+      "content": "超傳奇【光新四皇魯夫】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,800"
+    },
+    {
+      "code": "BRCA2",
+      "platform": "A",
+      "category": "named",
+      "price": 950,
+      "content": "超傳奇【光新四皇魯夫】+35~50個六星角色",
+      "gems": "4,700~5,500",
+      "shards": "6,600~7,600"
+    },
+    {
+      "code": "BRCA3",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【光新四皇魯夫】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCB1",
+      "platform": "A",
+      "category": "named",
+      "price": 750,
+      "content": "超傳奇【暗四皇黑鬍子汀奇】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,800"
+    },
+    {
+      "code": "BRCB2",
+      "platform": "A",
+      "category": "named",
+      "price": 950,
+      "content": "超傳奇【暗四皇黑鬍子汀奇】+35~50個六星角色",
+      "gems": "4,700~5,500",
+      "shards": "6,800~7,800"
+    },
+    {
+      "code": "BRCB3",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【暗四皇黑鬍子汀奇】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCC1",
+      "platform": "A",
+      "category": "named",
+      "price": 750,
+      "content": "超傳奇【五老星夜殘{馬骨}】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800"
+    },
+    {
+      "code": "BRCC2",
+      "platform": "A",
+      "category": "named",
+      "price": 1100,
+      "content": "超傳奇【五老星夜殘{馬骨}】+35~50個六星角色",
+      "gems": "4,600~5,000",
+      "shards": "6,000~7,000"
+    },
+    {
+      "code": "BRCC3",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【五老星夜殘{馬骨}】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCD1",
+      "platform": "A",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【黃猿】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,100~2,500"
+    },
+    {
+      "code": "BRCD2",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【黃猿】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCE1",
+      "platform": "A",
+      "category": "named",
+      "price": 950,
+      "content": "超傳奇【薩圖恩聖】+35~50個六星角色",
+      "gems": "4,800~5,500",
+      "shards": "6,500~7,500"
+    },
+    {
+      "code": "BRCE2",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【薩圖恩聖】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500"
+    },
+    {
+      "code": "BRCF1",
+      "platform": "A",
+      "category": "named",
+      "price": 700,
+      "content": "超傳奇【托拉法爾加•羅】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,000~2,500"
+    },
+    {
+      "code": "BRCF2",
+      "platform": "A",
+      "category": "named",
+      "price": 950,
+      "content": "超傳奇【托拉法爾加•羅】+35~50個六星角色",
+      "gems": "4,700~5,500",
+      "shards": "6,600~7,600"
+    },
+    {
+      "code": "BRCF3",
+      "platform": "A",
+      "category": "named",
+      "price": 1400,
+      "content": "超傳奇【托拉法爾加•羅】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500"
+    },
+    {
+      "code": "BRCG1",
+      "platform": "A",
+      "category": "named",
+      "price": 950,
+      "content": "超傳奇【炎帝薩波】+35~50個六星角色",
+      "gems": "4,700~5,500",
+      "shards": "6,700~7,700"
+    },
+    {
+      "code": "BRCG2",
+      "platform": "A",
+      "category": "named",
+      "price": 1300,
+      "content": "超傳奇【炎帝薩波】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCJ1",
+      "platform": "A",
+      "category": "named",
+      "price": 750,
+      "content": "超傳奇【暗卡普】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,800"
+    },
+    {
+      "code": "BRCJ2",
+      "platform": "A",
+      "category": "named",
+      "price": 1300,
+      "content": "超傳奇【暗卡普】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,000~9,000"
+    },
+    {
+      "code": "BRCP1",
+      "platform": "A",
+      "category": "named",
+      "price": 1300,
+      "content": "超傳奇【覺醒羅布路基】+50~80個六星角色",
+      "gems": "4,500~5,000",
+      "shards": "8,300~9,500"
+    },
+    {
+      "code": "BR50",
+      "platform": "I",
+      "category": "limited",
+      "price": 1700,
+      "content": "超傳奇【五老星夜殘{馬骨}+珠寶·波妮】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000",
+      "tag": "限量"
+    },
+    {
+      "code": "BR51",
+      "platform": "I",
+      "category": "limited",
+      "price": 1600,
+      "content": "超傳奇【薩圖恩聖+暗四皇黑鬍子汀奇】+3~20個六星角色+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000",
+      "tag": "限量"
+    },
+    {
+      "code": "BR52",
+      "platform": "I",
+      "category": "limited",
+      "price": 1700,
+      "content": "超傳奇【軍子宮+五老星·雪帕德】+3~20個六星角色+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,500~3,000",
+      "tag": "限量"
+    },
+    {
+      "code": "BR53",
+      "platform": "I",
+      "category": "limited",
+      "price": 1500,
+      "content": "超傳奇【暗四皇黑鬍子汀奇+珠寶·波妮】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "1,700~2,000",
+      "tag": "限量"
+    },
+    {
+      "code": "BR54",
+      "platform": "I",
+      "category": "limited",
+      "price": 1500,
+      "content": "超傳奇【索隆&香吉士+托拉法爾加•羅】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "1,800~2,200",
+      "tag": "限量"
+    },
+    {
+      "code": "BR55",
+      "platform": "I",
+      "category": "limited",
+      "price": 1800,
+      "content": "超傳奇【暗四皇黑鬍子汀奇+綠尼卡魯夫+光屬性白鬍子】+3~20個六星角色+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,750~3,200",
+      "tag": "限量"
+    },
+    {
+      "code": "BR56",
+      "platform": "I",
+      "category": "limited",
+      "price": 2000,
+      "content": "超傳奇【索隆&香吉士+珠寶·波妮+捷風】+3~20個六星角色+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800",
+      "tag": "限量"
+    },
+    {
+      "code": "BR57",
+      "platform": "I",
+      "category": "limited",
+      "price": 2000,
+      "content": "超傳奇【珠寶·波妮+元帥赤犬+光屬性白鬍子】+3~20個六星角色+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,800~3,200",
+      "tag": "限量"
+    },
+    {
+      "code": "BRDA",
+      "platform": "A",
+      "category": "limited",
+      "price": 1800,
+      "content": "超傳奇【光新四皇魯夫+暗四皇黑鬍子汀奇】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,600",
+      "tag": "限量"
+    },
+    {
+      "code": "BRDB",
+      "platform": "A",
+      "category": "limited",
+      "price": 1700,
+      "content": "超傳奇【光新四皇魯夫+薩圖恩聖】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,600",
+      "tag": "限量"
+    },
+    {
+      "code": "BRDC",
+      "platform": "A",
+      "category": "limited",
+      "price": 2000,
+      "content": "超傳奇【光新四皇魯夫+暗四皇黑鬍子汀奇+覺醒羅布路基】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,400~2,800",
+      "tag": "限量"
+    },
+    {
+      "code": "BRDD",
+      "platform": "A",
+      "category": "limited",
+      "price": 2200,
+      "content": "超傳奇【索隆&香吉士+暗四皇黑鬍子汀奇+五老星(妖怪蛇鳥)】+60~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,800",
+      "tag": "限量"
+    },
+    {
+      "code": "BRDE",
+      "platform": "A",
+      "category": "limited",
+      "price": 2200,
+      "content": "超傳奇【珠寶·波妮+暗四皇黑鬍子汀奇+藍屬性斷臂紅髮】+70~150個四五星角色",
+      "gems": "5,000~5,500",
+      "shards": "2,300~2,800",
+      "tag": "限量"
+    }
+  ]
 }
