@@ -153,6 +153,9 @@ select.sort{border:1.5px solid var(--line);background:var(--surface);color:var(-
 .budgetrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
 .budget-label{font-weight:900;font-size:14.5px;white-space:nowrap}
 .budgetrow .btn-results{margin-left:auto;min-height:44px;padding:10px 20px;white-space:nowrap}
+/* mobile-only collapsible-filter toggle; desktop shows every
+   control at once, so the button never appears there */
+.filter-toggle{display:none}
 /* fallback anchor offset for 查看篩選結果: nav + sticky toolbar height;
    the click handler computes the exact offset at runtime */
 #grid{scroll-margin-top:256px}
@@ -551,46 +554,67 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
   body.editing .toast{bottom:calc(244px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .efield-row{grid-template-columns:1fr 1fr}
 }
-/* ---------- mobile sticky plans toolbar ----------
-   The two-row mobile nav above stays exactly as it was. Only the
-   plans toolbar (platform seg + search + sort, then the type row
-   with the reset button pinned at its end, then the budget row
-   with the view-results button) sticks while scrolling
-   through the catalog, parked directly under that nav: --mnav-h is
-   measured from the real nav height by the script at the end of
-   the page (91px fallback), so the toolbar neither overlaps the
-   nav nor leaves a gap at any phone width. The toolbar is kept
-   tight (34px control row, 30px type row) and its pills/seg drop
-   the check disc here — the navy/gold selected fill still reads
-   at a glance. The type and budget rows scroll sideways instead
-   of wrapping, so the sticky bar stays three compact rows. */
+/* ---------- mobile sticky plans toolbar: collapsible filters ----------
+   The two-row mobile nav above stays exactly as it was. The plans
+   toolbar sticks while scrolling through the catalog, parked
+   directly under that nav: --mnav-h is measured from the real nav
+   height by the script at the end of the page (91px fallback), so
+   the toolbar neither overlaps the nav nor leaves a gap at any
+   phone width. Collapsed, only one resident row shows — the type
+   pills (sideways-scrollable) plus a gold 篩選 button carrying a
+   badge with the number of non-default conditions hidden in the
+   panel. Tapping 篩選 expands the panel under that row inside the
+   same sticky bar: platform, budget cap, search, sort, reset and
+   查看篩選結果, each a full-size touch target. Desktop is
+   untouched: every control stays visible and the toggle is hidden.
+   Edit mode forces the panel open so every editable label in the
+   toolbar stays reachable on a phone. */
 @media(max-width:720px){
   section[id],#combo{scroll-margin-top:calc(var(--mnav-h,91px) + 10px)}
   .toolbar{position:sticky;top:var(--mnav-h,91px);padding:6px 8px}
-  .toolbar .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"seg search sort" "cat cat reset" "budget budget budget";gap:6px;align-items:center;padding:0}
-  .toolbar-in{display:contents}
-  #platSeg{grid-area:seg}
-  .toolbar .search{grid-area:search}
+  .toolbar.open,body.editing .toolbar{max-height:calc(100dvh - var(--mnav-h,91px));overflow-y:auto;overscroll-behavior:contain;box-shadow:0 18px 34px rgba(10,17,32,.24);border-bottom:2px solid var(--gold)}
+  .toolbar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"cat toggle";gap:7px;align-items:center;padding:0}
+  .toolbar.open .wrap,body.editing .toolbar .wrap{grid-template-areas:"cat toggle" "plat plat" "budgetLabel budgetLabel" "budgetRow budgetRow" "search search" "sort reset" "results results";row-gap:8px;padding-bottom:4px}
+  .toolbar-in,.budgetrow{display:contents}
+  /* panel controls stay hidden until the panel is opened */
+  #platSeg,.toolbar .search,.toolbar select.sort,.toolbar .btn-reset,.budget-label,#budgetRow,.toolbar .btn-results{display:none}
+  .toolbar.open #platSeg,body.editing .toolbar #platSeg{display:flex}
+  .toolbar.open .search,body.editing .toolbar .search{display:block}
+  .toolbar.open select.sort,body.editing .toolbar select.sort{display:block}
+  .toolbar.open .btn-reset,body.editing .toolbar .btn-reset,
+  .toolbar.open .btn-results,body.editing .toolbar .btn-results{display:flex}
+  .toolbar.open .budget-label,body.editing .toolbar .budget-label{display:block}
+  .toolbar.open #budgetRow,body.editing .toolbar #budgetRow{display:flex}
+  #platSeg{grid-area:plat;width:100%}
+  .toolbar .search{grid-area:search;min-width:0}
   .toolbar select.sort{grid-area:sort}
-  .toolbar .btn-reset{grid-area:reset;padding:4px 8px;min-height:30px;font-size:12px;border-radius:9px}
-  .seg{flex:none;padding:3px;border-radius:9px}
-  .seg button{padding:4px 8px;min-height:28px;font-size:12.5px;border-radius:7px;gap:0;white-space:nowrap}
-  .seg button::before{display:none}
-  .search{flex:1 1 auto;min-width:0}
-  .search input{min-height:34px;padding:6px 8px 6px 30px;font-size:13.5px;border-radius:9px}
-  .search svg{left:9px;width:15px;height:15px}
-  select.sort{flex:none;min-height:34px;padding:6px 4px;font-size:12.5px;border-radius:9px;max-width:84px}
-  .catrow{grid-area:cat;gap:5px;margin-top:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .toolbar .btn-reset{grid-area:reset}
+  .budget-label{grid-area:budgetLabel;font-size:13.5px;line-height:1.3}
+  #budgetRow{grid-area:budgetRow;flex-wrap:wrap;gap:6px;min-width:0}
+  .toolbar .btn-results{grid-area:results;margin-left:0;min-height:48px;padding:12px 16px;font-size:16px;border-radius:12px}
+  /* resident row: type pills + filter toggle */
+  .catrow{grid-area:cat;gap:5px;margin-top:0;padding:3px 2px;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .catrow::-webkit-scrollbar{display:none}
-  .budgetrow{grid-area:budget;gap:5px;margin-top:0;flex-wrap:nowrap;min-width:0}
-  .budget-label{font-size:12px}
-  #budgetRow{flex:1 1 auto;min-width:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:5px}
-  #budgetRow::-webkit-scrollbar{display:none}
-  .budgetrow .btn-results{margin-left:0;flex:none;min-height:30px;padding:4px 9px;font-size:12px;border-radius:9px}
-  #grid{scroll-margin-top:calc(var(--mnav-h,91px) + 128px)}
-  .toolbar .pill{padding:4px 7px;min-height:30px;font-size:12px;gap:0;flex:none;white-space:nowrap}
+  .filter-toggle{grid-area:toggle;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:7px 13px;border-radius:999px;border:1.5px solid rgba(255,230,170,.9);background:linear-gradient(145deg,var(--gold2),var(--gold));color:#231603;font-weight:900;font-size:14.5px;white-space:nowrap;box-shadow:0 4px 14px rgba(217,164,65,.4)}
+  .filter-toggle svg{flex:none}
+  .filter-toggle:focus-visible{outline:3px solid rgba(232,188,98,.75);outline-offset:2px}
+  .filter-chev{transition:transform .2s}
+  .toolbar.open .filter-chev{transform:rotate(180deg)}
+  .filter-badge{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--crimson);color:#fff;font-size:12px;font-weight:900;line-height:1}
+  .filter-badge[hidden]{display:none!important}
+  /* panel controls: roomy touch targets, nothing squeezed */
+  .seg{padding:3px;border-radius:11px}
+  .seg button{flex:1;padding:7px 8px;min-height:40px;font-size:14px;border-radius:8px;gap:0;white-space:nowrap;justify-content:center}
+  .seg button::before{display:none}
+  .search input{min-height:44px;padding:9px 10px 9px 38px;font-size:16px;border-radius:11px}
+  .search svg{left:13px}
+  select.sort{width:100%;min-height:44px;padding:9px 10px;font-size:14.5px;border-radius:11px}
+  .toolbar .btn-reset{padding:9px 16px;min-height:44px;font-size:14px;border-radius:11px}
+  .toolbar .pill{padding:6px 11px;min-height:36px;font-size:13px;gap:0;flex:none;white-space:nowrap}
   .toolbar .pill::before{display:none}
   .toolbar .pill.on{transform:none}
+  #budgetRow .pill{flex:1 1 auto;justify-content:center;min-height:38px;padding:7px 10px;font-size:13.5px}
+  #grid{scroll-margin-top:calc(var(--mnav-h,91px) + 66px)}
 }
 /* ---------- mobile plan-card separation ----------
    On phones the cards stack in one column, and a white card with a
@@ -728,6 +752,7 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
       <button class="pill" data-v="named">指定超傳奇</button>
       <button class="pill" data-v="limited">限量組合</button>
     </div>
+    <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-label="篩選"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>篩選<span class="filter-badge" id="filterBadge" hidden>0</span><svg class="filter-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="budgetrow">
       <span class="budget-label">預算上限</span>
       <div class="pillrow" id="budgetRow">
@@ -1168,6 +1193,7 @@ function render(){
   } else {
     grid.innerHTML = list.map(cardHTML).join("");
   }
+  updateFilterBadge();
   notifyRender();
 }
 
@@ -1175,6 +1201,20 @@ function syncControls(){
   document.querySelectorAll("#platSeg button").forEach(function(b){ b.classList.toggle("on", b.dataset.v===state.plat); });
   document.querySelectorAll("#catRow .pill").forEach(function(b){ b.classList.toggle("on", b.dataset.v===state.cat); });
   document.querySelectorAll("#budgetRow .pill").forEach(function(b){ b.classList.toggle("on", +b.dataset.v===state.budget); });
+}
+/* Mobile filter-toggle badge: count the non-default conditions
+   that live inside the collapsed panel (platform, budget cap,
+   search text, sort). The type row stays visible when collapsed,
+   so it is not counted — its selected pill already shows. */
+function updateFilterBadge(){
+  var badge = document.getElementById("filterBadge");
+  var toggle = document.getElementById("filterToggle");
+  if(!badge || !toggle) return;
+  var n = (state.plat!=="all" ? 1 : 0) + (state.budget ? 1 : 0)
+        + (state.q.trim() ? 1 : 0) + (state.sort!=="def" ? 1 : 0);
+  badge.textContent = n;
+  badge.hidden = !n;
+  toggle.setAttribute("aria-label", n ? "篩選，已套用 "+n+" 項條件" : "篩選");
 }
 function update(){ syncControls(); render(); }
 
@@ -1202,11 +1242,40 @@ document.querySelectorAll("[data-reset-filters]").forEach(function(b){
   b.addEventListener("click", resetFilters);
 });
 
-/* 查看篩選結果: nudge down to where the plan cards start, offset by
-   the real nav + sticky toolbar heights so the first card is never
-   hidden under them (at any width) */
+/* Mobile collapsible filter panel: the gold 篩選 button in the
+   resident row toggles the panel inside the sticky toolbar;
+   tapping anywhere outside the toolbar (or pressing Escape)
+   closes it. On desktop the toggle is hidden and the panel class
+   has no visual effect, so this is inert there. */
+function closeFilterPanel(){
+  var toolbar = document.querySelector(".toolbar");
+  var toggle = document.getElementById("filterToggle");
+  if(toolbar) toolbar.classList.remove("open");
+  if(toggle) toggle.setAttribute("aria-expanded", "false");
+}
+document.getElementById("filterToggle").addEventListener("click", function(){
+  var toolbar = document.querySelector(".toolbar");
+  var open = toolbar.classList.toggle("open");
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+});
+document.addEventListener("click", function(e){
+  var toolbar = document.querySelector(".toolbar");
+  if(toolbar && toolbar.classList.contains("open") && !e.target.closest(".toolbar"))
+    closeFilterPanel();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key==="Escape") closeFilterPanel();
+});
+
+/* 查看篩選結果: collapse the mobile filter panel first, then nudge
+   down to where the plan cards start, offset by the real nav +
+   (now collapsed) sticky toolbar heights so the first card is
+   never hidden under them (at any width). Measuring after the
+   collapse forces a reflow, so the offset matches the one-row bar
+   the customer actually sees while scrolling. */
 document.querySelector("[data-view-results]").addEventListener("click", function(e){
   e.preventDefault();
+  closeFilterPanel();
   var grid = document.getElementById("grid");
   var nav = document.querySelector(".nav");
   var toolbar = document.querySelector(".toolbar");
