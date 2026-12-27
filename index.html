@@ -49,6 +49,11 @@ a{color:inherit}
 .btn-red:hover{transform:translateY(-1px)}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .btn-ghost:hover{background:rgba(255,255,255,.16)}
+/* reset filters — quiet secondary outline so it never outshines the
+   primary action beside it; same height as the toolbar controls */
+.btn-reset{background:var(--surface);color:var(--muted);border:1.5px solid var(--line);font-weight:800;white-space:nowrap}
+.btn-reset:hover{border-color:var(--gold);color:var(--text)}
+.btn-reset:focus-visible{outline:3px solid rgba(232,188,98,.65);outline-offset:2px}
 .nav .btn{padding:9px 16px;min-height:40px;font-size:14px}
 
 /* ---------- hero ---------- */
@@ -633,7 +638,8 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
       </div>
       <div class="finder-foot">
         <span class="result">符合條件的方案會即時顯示在下方目錄</span>
-        <a class="btn btn-red" href="#catalog" style="margin-left:auto">查看篩選結果 ↓</a>
+        <button type="button" class="btn btn-reset" data-reset-filters style="margin-left:auto">↺ 重置篩選</button>
+        <a class="btn btn-red" href="#catalog">查看篩選結果 ↓</a>
       </div>
     </div>
   </div>
@@ -662,6 +668,7 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
         <option value="asc">價格：低 → 高</option>
         <option value="desc">價格：高 → 低</option>
       </select>
+      <button type="button" class="btn btn-reset" data-reset-filters>↺ 重置篩選</button>
     </div>
     <div class="catrow" id="catRow">
       <button class="pill on" data-v="all">全部類型</button>
@@ -1127,6 +1134,19 @@ bindPills("platSeg","plat"); bindPills("catRow","cat");
 document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value; render(); });
 document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
 
+/* reset every filter back to its default (both the quick finder and
+   the catalog toolbar, which share the one state) and re-render */
+function resetFilters(){
+  state.plat = "all"; state.cat = "all"; state.budget = 0;
+  state.q = ""; state.sort = "def";
+  document.getElementById("q").value = "";
+  document.getElementById("sort").value = "def";
+  update();
+}
+document.querySelectorAll("[data-reset-filters]").forEach(function(b){
+  b.addEventListener("click", resetFilters);
+});
+
 /* toast + copy */
 var toastTimer;
 function toast(msg){
@@ -1281,7 +1301,7 @@ var SELECTORS = [
   ".trustbar .wrap > span",
   ".sec-tag", ".sec-head h2", ".sec-head p",
   ".finder h3", ".finder .pill", ".finder-foot .result span", ".finder-foot .btn",
-  "#platSeg button", "#catRow .pill",
+  "#platSeg button", "#catRow .pill", ".toolbar .btn-reset",
   ".combo-badge", ".combo h3", ".combo p", ".combo-steps .step-label", ".combo-steps .no", ".combo-step-text", ".combo .btn", ".combo-note-text",
   ".flow .step-label", ".flow .no", ".flow h3", ".flow p", ".warn p", ".buy-sub",
   ".faq summary", ".faq .body",
