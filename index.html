@@ -55,11 +55,18 @@ a{color:inherit}
 .btn-red:hover{transform:translateY(-1px)}
 .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .btn-ghost:hover{background:rgba(255,255,255,.16)}
-/* reset filters — quiet secondary outline so it never outshines the
-   primary action beside it; same height as the toolbar controls */
-.btn-reset{background:var(--surface);color:var(--muted);border:1.5px solid var(--line);font-weight:800;white-space:nowrap}
-.btn-reset:hover{border-color:var(--gold);color:var(--text)}
-.btn-reset:focus-visible{outline:3px solid rgba(232,188,98,.65);outline-offset:2px}
+/* reset filters — quiet mist-blue so it reads as its own useful
+   button, distinct from the white filter pills and the deep-navy
+   selected state, without outshining the primary action beside it;
+   same height as the toolbar controls, same on desktop and in the
+   mobile filter panel */
+.btn-reset{background:#e6eef5;color:#3d5a73;border:1.5px solid #a8bfd1;font-weight:800;white-space:nowrap}
+.btn-reset:hover{background:#d8e6f1;border-color:#7fa3bd;color:#2f4d66}
+.btn-reset:focus-visible{outline:3px solid rgba(127,163,189,.65);outline-offset:2px}
+@media (prefers-color-scheme:dark){
+  .btn-reset{background:#1c2f45;color:#a9c6de;border-color:#3f5f7d}
+  .btn-reset:hover{background:#243c57;border-color:#5a84a6;color:#c7ddef}
+}
 .nav .btn{padding:9px 16px;min-height:40px;font-size:14px}
 
 /* ---------- hero ---------- */
