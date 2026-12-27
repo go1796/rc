@@ -106,27 +106,46 @@ section{padding:64px 0}
 .finder-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .finder h3{margin:0 0 12px;font-size:15px}
 .finder h3 span{color:var(--muted);font-weight:500;font-size:13px;margin-left:6px}
-.pillrow{display:flex;flex-wrap:wrap;gap:8px}
-.pill{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;min-height:40px;transition:all .15s}
-.pill:hover{border-color:var(--gold)}
-.pill.on{background:var(--ink);color:#fff;border-color:var(--ink)}
-@media (prefers-color-scheme:dark){.pill.on{background:var(--gold);color:#231603;border-color:var(--gold)}}
+.pillrow{display:flex;flex-wrap:wrap;gap:9px}
+/* filter pills (platform / budget / type, finder + catalog type row):
+   same treatment as the db storefront's .chip — the selected pill is
+   unmistakable at a glance (deep-navy fill, thick gold rim, white
+   extra-bold text, filled gold check disc, gold glow) against pale
+   unselected pills with an empty check circle. The circle is always
+   rendered so selecting never shifts the layout, and it ignores
+   pointer events so edit-mode text clicks land on the label. */
+.pill{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:9px 17px 9px 12px;font-weight:700;font-size:14.5px;min-height:44px;transition:background .15s,color .15s,border-color .15s,box-shadow .15s,transform .15s}
+.pill::before{content:"✓";flex:none;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;border:1.5px solid var(--line);color:transparent;font-size:11.5px;font-weight:900;line-height:1;pointer-events:none;transition:background .15s,color .15s,border-color .15s}
+.pill:hover{border-color:var(--gold);color:var(--text)}
+.pill:focus-visible{outline:3px solid rgba(232,188,98,.65);outline-offset:2px}
+.pill.on{background:linear-gradient(180deg,#16386b,#071426);color:#fff;border-color:var(--gold2);font-weight:900;box-shadow:0 0 0 3px rgba(232,188,98,.4),0 10px 22px rgba(7,20,38,.38);transform:translateY(-1px)}
+.pill.on::before{background:radial-gradient(circle at 34% 28%,#fff0bc,#f3d189 45%,#dfa63e);border-color:#ffe9b8;color:#3a2703;box-shadow:0 2px 7px rgba(0,0,0,.45)}
+.pill.on:hover{color:#fff}
+@media (prefers-color-scheme:dark){
+  .pill{background:#0d1930}
+  .pill.on{background:linear-gradient(180deg,#1d4a8f,#0b2450);border-color:#f3d189;box-shadow:0 0 0 3px rgba(243,209,137,.5),0 0 18px rgba(232,188,98,.45),0 10px 22px rgba(0,0,0,.5)}
+}
 .finder-foot{display:flex;align-items:center;gap:16px;margin-top:24px;padding-top:20px;border-top:1px dashed var(--line);flex-wrap:wrap}
 .finder-foot .result{font-size:15px;color:var(--muted)}
 
 /* catalog toolbar */
 .toolbar{position:sticky;top:58px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line)}
 .toolbar-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px}
-.seg button{border:0;background:transparent;padding:9px 18px;border-radius:9px;font-weight:700;color:var(--muted);min-height:40px}
-.seg button.on{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(10,17,32,.25)}
-@media (prefers-color-scheme:dark){.seg button.on{background:var(--gold);color:#231603}}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:2px}
+.seg button{display:inline-flex;align-items:center;gap:7px;border:2px solid transparent;background:transparent;color:var(--muted);font-weight:800;border-radius:9px;padding:8px 14px;min-height:42px;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.seg button::before{content:"✓";flex:none;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--line);color:transparent;font-size:10.5px;font-weight:900;line-height:1;pointer-events:none}
+.seg button:focus-visible{outline:3px solid rgba(232,188,98,.65);outline-offset:1px}
+.seg button.on{background:linear-gradient(180deg,#16386b,#071426);color:#fff;border-color:var(--gold2);font-weight:900;box-shadow:0 0 0 2px rgba(232,188,98,.4),0 6px 16px rgba(7,20,38,.35)}
+.seg button.on::before{background:radial-gradient(circle at 34% 28%,#fff0bc,#f3d189 45%,#dfa63e);border-color:#ffe9b8;color:#3a2703}
+@media (prefers-color-scheme:dark){
+  .seg button.on{background:linear-gradient(180deg,#1d4a8f,#0b2450);border-color:#f3d189;box-shadow:0 0 0 2px rgba(243,209,137,.5),0 0 14px rgba(232,188,98,.45)}
+}
 .search{flex:1;min-width:190px;position:relative}
 .search input{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:11px 14px 11px 40px;min-height:46px;outline:none}
 .search input:focus{border-color:var(--gold)}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
 select.sort{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:11px 12px;min-height:46px;font-weight:600}
-.catrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.catrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
 
 /* cards — read top to bottom: platform & type, what you get, resources, price */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
@@ -964,7 +983,7 @@ var LABELS = {
   priceLabel:"售價", serverPlatformLabel:"伺服器 / 平台", typeLabel:"方案類型",
   copyAndGo:"複製文字並前往 8591 下單 ↗", goShop:"前往 8591 下單 ↗",
   compareTitle:"方案比較", trayTitle:"比較", trayClear:"清除", trayNeedMore:"再選 1 種比較", trayGo:"並排比較",
-  platformLabel:"平台", contentLabel:"內容", tagLabel:"標籤",
+  platformLabel:"平台", contentLabel:"內容", tagLabel:"標籤", accountContentLabel:"帳號內容：",
   maxCompare:"最多同時比較 3 種方案", needMoreToast:"請再勾選至少 1 種方案",
   copiedToast:"詢問文字已複製，前往 8591 後貼給賣家即可確認庫存",
   compareAria:"加入比較", copyFail:"複製失敗，請手動複製編號",
@@ -1011,11 +1030,20 @@ function codeBannerHTML(code, editable){
     + '<button class="copy-code" data-copy-code="'+code+'" aria-label="'+esc(LABELS.copyCodeAria)+' '+code+'">'
     + COPY_ICON+esc(LABELS.copyCode)+'</button></div>';
 }
+/* Bold 「帳號內容：」 lead-in for the pale-gold content box, as on the
+   db storefront. Skipped when the content already starts with it, so
+   it never doubles up; the label stays outside the editable span so
+   edit mode never writes it into the plan data (and the copied
+   inquiry text keeps the raw content, without the label). */
+function contentPrefixHTML(d){
+  return /^\s*帳號內容：/.test(String(d[4] || "")) ? "" : '<b>'+esc(LABELS.accountContentLabel || "帳號內容：")+'</b>';
+}
 function contentHTML(d, code){
   /* One continuous line of text: the "+" parts stay inline and wrap
      naturally instead of each starting its own line. In edit mode the
-     same text is directly editable in place. */
-  return '<div class="desc"'+(window.__editMode?' data-pfield="desc" data-code="'+code+'"':"")+'>'+esc(d[4])+'</div>';
+     content text (not the label) is directly editable in place. */
+  return '<div class="desc">'+contentPrefixHTML(d)
+    + '<span'+(window.__editMode?' data-pfield="desc" data-code="'+code+'"':"")+'>'+esc(d[4])+'</span></div>';
 }
 function cardHTML(d){
   var code = esc(d[0]);
@@ -1154,7 +1182,7 @@ function openDetail(code){
     + '<span class="catpill">'+esc(CAT[d[2]])+'</span>'
     + (d[7]?'<span class="tag">'+esc(d[7])+'</span>':"")
     + '</div>'
-    + '<h3 class="content-title">'+esc(d[4])+'</h3>'
+    + '<h3 class="content-title">'+contentPrefixHTML(d)+esc(d[4])+'</h3>'
     + '</div><button class="x" data-close aria-label="關閉">✕</button></div>'
     + '<div class="sheet-price"><span class="price"><small>'+esc(LABELS.currency)+'</small>'+Number(d[3]).toLocaleString("en-US")+'</span>'
     + '<span class="facts">'+esc(serverOf(d))+' · '+esc(PLAT[d[1]])+'</span></div>'
@@ -1628,7 +1656,7 @@ var LABEL_NAMES = {
   serverPlatformLabel: "伺服器／平台標籤", typeLabel: "方案類型標籤",
   copyAndGo: "詳情：複製並前往下單按鈕", goShop: "比較視窗：前往下單按鈕", compareTitle: "比較視窗標題",
   trayTitle: "比較列標題", trayClear: "清除按鈕", trayNeedMore: "比較列提示", trayGo: "並排比較按鈕",
-  platformLabel: "比較表：平台", contentLabel: "比較表：內容", tagLabel: "比較表：標籤",
+  platformLabel: "比較表：平台", contentLabel: "比較表：內容", tagLabel: "比較表：標籤", accountContentLabel: "帳號內容標籤",
   maxCompare: "提示：比較上限", needMoreToast: "提示：再選一種", copiedToast: "提示：詢問已複製",
   compareAria: "比較按鈕名稱（螢幕閱讀器）", copyFail: "提示：複製失敗",
   detailNote: "詳情視窗注意事項（{platform} 為平台）", inquiryTemplate: "詢問文字範本"
