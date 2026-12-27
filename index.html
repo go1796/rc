@@ -576,6 +576,36 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
   .toolbar .pill::before{display:none}
   .toolbar .pill.on{transform:none}
 }
+/* ---------- mobile plan-card separation ----------
+   On phones the cards stack in one column, and a white card with a
+   1px pale border on the pale catalog band blurred into the next
+   card while scrolling (in dark mode the card and band were nearly
+   the same navy). Phones only: deepen the catalog band, give each
+   card a 1.5px blue-grey edge with a thin gold outer ring and a
+   real drop shadow, widen the gap between cards to 26px, and firm
+   up the inner boxes so one plan reads as one block. Desktop keeps
+   the lighter treatment. */
+@media(max-width:720px){
+  :root{--band:#d8dfea}
+  .grid{gap:26px}
+  .group-head{margin-top:12px}
+  .card{background:#ffffff;border:1.5px solid #6f7f99;border-radius:20px;box-shadow:0 0 0 1px rgba(217,164,65,.4),0 16px 32px rgba(10,17,32,.22),0 4px 10px rgba(10,17,32,.14)}
+  .code-banner{border-bottom-width:4px}
+  .card .desc{background:rgba(240,198,109,.24);border:1.5px solid rgba(168,116,15,.6)}
+  .res>div{background:#edf0f5;border:1px solid #bfc9d8}
+  .catpill{border:1px solid #bfc9d8}
+  .card-foot{border-top:1.5px solid #bfc9d8}
+  .iconbtn{border-color:#93a2b8}
+}
+@media(max-width:720px) and (prefers-color-scheme:dark){
+  :root{--band:#060b16}
+  .card{background:#1a2742;border-color:rgba(240,198,109,.65);box-shadow:0 0 0 1px rgba(240,198,109,.2),0 18px 36px rgba(0,0,0,.65),0 4px 12px rgba(0,0,0,.5)}
+  .card .desc{background:rgba(240,198,109,.16);border-color:rgba(240,198,109,.65)}
+  .res>div{background:#101a2e;border-color:#33456a}
+  .catpill{background:#101a2e;border-color:#33456a}
+  .card-foot{border-top-color:#33456a}
+  .iconbtn{background:#101a2e;border-color:#41557c}
+}
 @media print{.edit-fab,.edit-bar,.edit-drawer{display:none!important}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
