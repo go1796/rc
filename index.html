@@ -136,23 +136,27 @@ section{padding:64px 0}
   .pill{background:#0d1930}
   .pill.on{background:linear-gradient(180deg,#1d4a8f,#0b2450);border-color:#f3d189;box-shadow:0 0 0 3px rgba(243,209,137,.5),0 0 18px rgba(232,188,98,.45),0 10px 22px rgba(0,0,0,.5)}
 }
-.finder-tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(190px,1fr);gap:22px;margin-top:24px;padding-top:20px;border-top:1px dashed var(--line)}
-.finder-tools .search{flex:none;min-width:0}
-.finder-tools select.sort{width:100%}
 .finder-foot{display:flex;align-items:center;gap:16px;margin-top:24px;padding-top:20px;border-top:1px dashed var(--line);flex-wrap:wrap}
 .finder-foot .result{font-size:15px;color:var(--muted)}
 
 /* catalog toolbar */
 .toolbar{position:sticky;top:58px;z-index:40;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);padding:14px 0;border-bottom:1px solid var(--line)}
 .toolbar-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:flex;background:var(--chip);border-radius:12px;padding:4px;gap:2px}
+.seg button{display:inline-flex;align-items:center;gap:7px;border:2px solid transparent;background:transparent;color:var(--muted);font-weight:800;border-radius:9px;padding:8px 14px;min-height:42px;transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+.seg button::before{content:"✓";flex:none;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;border:1.5px solid var(--line);color:transparent;font-size:10.5px;font-weight:900;line-height:1;pointer-events:none}
+.seg button:focus-visible{outline:3px solid rgba(232,188,98,.65);outline-offset:1px}
+.seg button.on{background:linear-gradient(180deg,#16386b,#071426);color:#fff;border-color:var(--gold2);font-weight:900;box-shadow:0 0 0 2px rgba(232,188,98,.4),0 6px 16px rgba(7,20,38,.35)}
+.seg button.on::before{background:radial-gradient(circle at 34% 28%,#fff0bc,#f3d189 45%,#dfa63e);border-color:#ffe9b8;color:#3a2703}
+@media (prefers-color-scheme:dark){
+  .seg button.on{background:linear-gradient(180deg,#1d4a8f,#0b2450);border-color:#f3d189;box-shadow:0 0 0 2px rgba(243,209,137,.5),0 0 14px rgba(232,188,98,.45)}
+}
 .search{flex:1;min-width:190px;position:relative}
 .search input{width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:11px 14px 11px 40px;min-height:46px;outline:none}
 .search input:focus{border-color:var(--gold)}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
 select.sort{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:11px 12px;min-height:46px;font-weight:600}
-.catrow{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.toolbar .search{flex:1 1 230px}
-.toolbar .btn-reset{flex:none}
+.catrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
 
 /* cards — read top to bottom: platform & type, what you get, resources, price */
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
@@ -415,7 +419,6 @@ details .body ol{margin:0;padding-left:20px;display:grid;gap:8px}
   .hero-stats div:nth-child(3){border-left:0;padding-left:0}
   section{padding:46px 0}
   .finder-grid{grid-template-columns:1fr}
-  .finder-tools{grid-template-columns:1fr;gap:18px}
   .grid{grid-template-columns:1fr}
   .toolbar{position:static}
   .combo-section{padding:34px 0 4px}
@@ -556,8 +559,8 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
 }
 /* ---------- mobile sticky plans toolbar ----------
    The two-row mobile nav above stays exactly as it was. Only the
-   simplified plans toolbar (search + reset, then the type row)
-   sticks while scrolling
+   plans toolbar (platform seg + search + sort, then the type row
+   with the reset button pinned at its end) sticks while scrolling
    through the catalog, parked directly under that nav: --mnav-h is
    measured from the real nav height by the script at the end of
    the page (91px fallback), so the toolbar neither overlaps the
@@ -569,15 +572,22 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
 @media(max-width:720px){
   section[id],#combo{scroll-margin-top:calc(var(--mnav-h,91px) + 10px)}
   .toolbar{position:sticky;top:var(--mnav-h,91px);padding:6px 8px}
-  .toolbar .wrap{padding:0}
-  .toolbar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"search reset" "cat cat";gap:6px;align-items:center}
-  .toolbar .search{grid-area:search;flex:none;min-width:0}
-  .toolbar .btn-reset{grid-area:reset;padding:4px 8px;min-height:34px;font-size:12px;border-radius:9px}
-  .toolbar .search input{min-height:34px;padding:6px 8px 6px 30px;font-size:13.5px;border-radius:9px}
-  .toolbar .search svg{left:9px;width:15px;height:15px}
-  .catrow{grid-area:cat;gap:4px;margin-top:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .toolbar .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"seg search sort" "cat cat reset";gap:6px;align-items:center;padding:0}
+  .toolbar-in{display:contents}
+  #platSeg{grid-area:seg}
+  .toolbar .search{grid-area:search}
+  .toolbar select.sort{grid-area:sort}
+  .toolbar .btn-reset{grid-area:reset;padding:4px 8px;min-height:30px;font-size:12px;border-radius:9px}
+  .seg{flex:none;padding:3px;border-radius:9px}
+  .seg button{padding:4px 8px;min-height:28px;font-size:12.5px;border-radius:7px;gap:0;white-space:nowrap}
+  .seg button::before{display:none}
+  .search{flex:1 1 auto;min-width:0}
+  .search input{min-height:34px;padding:6px 8px 6px 30px;font-size:13.5px;border-radius:9px}
+  .search svg{left:9px;width:15px;height:15px}
+  select.sort{flex:none;min-height:34px;padding:6px 4px;font-size:12.5px;border-radius:9px;max-width:84px}
+  .catrow{grid-area:cat;gap:5px;margin-top:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .catrow::-webkit-scrollbar{display:none}
-  .toolbar .pill{padding:4px 6px;min-height:30px;font-size:11.5px;gap:0;flex:none;white-space:nowrap}
+  .toolbar .pill{padding:4px 7px;min-height:30px;font-size:12px;gap:0;flex:none;white-space:nowrap}
   .toolbar .pill::before{display:none}
   .toolbar .pill.on{transform:none}
 }
@@ -691,7 +701,7 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
   <div class="wrap">
     <div class="sec-head">
       <div><div class="sec-tag">Quick Finder</div><h2>自抽號<span class="accent">快速篩選系統</span></h2>
-      <p>先選系統平台（不正確平台登入帳號鑽石將會被遊戲系統清空），再依預算、類型、編號／角色搜尋與排序挑選，全部條件都在這一區設定，下方目錄會即時篩出符合的方案。</p></div>
+      <p>先選系統平台（不正確平台登入帳號鑽石將會被遊戲系統清空）、再選預算與想要的類型，下方目錄會即時篩出符合的方案。</p></div>
     </div>
     <div class="finder">
       <div class="finder-grid">
@@ -704,17 +714,6 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
         <div><h3>3. 想要的類型</h3><div class="pillrow" id="fCat">
           <button class="pill" data-v="self">多寶石自抽</button><button class="pill" data-v="pick">任選超傳奇</button><button class="pill" data-v="named">指定超傳奇</button><button class="pill" data-v="limited">限量組合</button><button class="pill on" data-v="all">全部</button>
         </div></div>
-      </div>
-      <div class="finder-tools">
-        <div><h3>4. 搜尋編號 / 角色<span>可選</span></h3><div class="search">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="fq" type="search" placeholder="搜尋編號 / 角色，例如 波妮、BR15" aria-label="搜尋方案">
-        </div></div>
-        <div><h3>5. 排序方式</h3><select class="sort" id="sort" aria-label="排序方式">
-          <option value="def">預設排序</option>
-          <option value="asc">價格：低 → 高</option>
-          <option value="desc">價格：高 → 低</option>
-        </select></div>
       </div>
       <div class="finder-foot">
         <span class="result">符合條件的方案會即時顯示在下方目錄</span>
@@ -731,23 +730,31 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
   <div class="wrap">
     <div class="sec-head">
       <div><div class="sec-tag">All Plans</div><h2>自抽號<span class="accent">方案</span></h2>
-      <p>下方方案將依上方「自抽號快速篩選系統」的條件顯示，每組下方均有說明介紹。往下滑時可用黏貼選單快速切換類型或搜尋編號、角色名（例如「波妮」「軍子」「BRNK」），可點任一方案看詳情，挑選好後請至8591與我們聯絡。</p></div>
+      <p>下方方案將依篩選條件顯示，每組下方均有說明介紹。也能自己重新選擇篩選條件或搜尋編號或角色名（例如「波妮」「軍子」「BRNK」），可點任一方案看詳情，挑選好後請至8591與我們聯絡。</p></div>
     </div>
   </div>
   <div class="toolbar"><div class="wrap">
     <div class="toolbar-in">
-      <div class="catrow" id="catRow">
-        <button class="pill on" data-v="all">全部類型</button>
-        <button class="pill" data-v="self">多寶石自抽</button>
-        <button class="pill" data-v="pick">任選超傳奇</button>
-        <button class="pill" data-v="named">指定超傳奇</button>
-        <button class="pill" data-v="limited">限量組合</button>
+      <div class="seg" id="platSeg">
+        <button data-v="all" class="on">全部平台</button><button data-v="A">安卓</button><button data-v="I">iOS</button>
       </div>
       <div class="search">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input id="q" type="search" placeholder="搜尋編號 / 角色，例如 波妮、BR15" aria-label="搜尋方案">
       </div>
+      <select class="sort" id="sort" aria-label="排序方式">
+        <option value="def">預設排序</option>
+        <option value="asc">價格：低 → 高</option>
+        <option value="desc">價格：高 → 低</option>
+      </select>
       <button type="button" class="btn btn-reset" data-reset-filters>↺ 重置篩選</button>
+    </div>
+    <div class="catrow" id="catRow">
+      <button class="pill on" data-v="all">全部類型</button>
+      <button class="pill" data-v="self">多寶石自抽</button>
+      <button class="pill" data-v="pick">任選超傳奇</button>
+      <button class="pill" data-v="named">指定超傳奇</button>
+      <button class="pill" data-v="limited">限量組合</button>
     </div>
   </div></div>
   <div class="wrap"><div class="grid" id="grid"></div></div>
@@ -1185,22 +1192,12 @@ function render(){
   notifyRender();
 }
 
-/* One shared state drives both areas: the finder is the main filter
-   panel (platform / budget / type / search / sort / reset), and the
-   sticky catalog bar is its slim companion (type / search / reset).
-   syncControls mirrors every control from state, so changing either
-   area updates the other — the two search boxes included. */
 function syncControls(){
+  document.querySelectorAll("#platSeg button").forEach(function(b){ b.classList.toggle("on", b.dataset.v===state.plat); });
   document.querySelectorAll("#catRow .pill").forEach(function(b){ b.classList.toggle("on", b.dataset.v===state.cat); });
   document.querySelectorAll("#fPlat .pill").forEach(function(b){ b.classList.toggle("on", b.dataset.v===state.plat); });
   document.querySelectorAll("#fCat .pill").forEach(function(b){ b.classList.toggle("on", b.dataset.v===state.cat); });
   document.querySelectorAll("#fBudget .pill").forEach(function(b){ b.classList.toggle("on", +b.dataset.v===state.budget); });
-  ["fq","q"].forEach(function(id){
-    var el = document.getElementById(id);
-    if(el && el.value !== state.q) el.value = state.q;
-  });
-  var sortEl = document.getElementById("sort");
-  if(sortEl && sortEl.value !== state.sort) sortEl.value = state.sort;
 }
 function update(){ syncControls(); render(); }
 
@@ -1212,12 +1209,8 @@ function bindPills(id, key, numeric){
   });
 }
 bindPills("fPlat","plat"); bindPills("fCat","cat"); bindPills("fBudget","budget",true);
-bindPills("catRow","cat");
-["fq","q"].forEach(function(id){
-  document.getElementById(id).addEventListener("input", function(e){
-    state.q = e.target.value; syncControls(); render();
-  });
-});
+bindPills("platSeg","plat"); bindPills("catRow","cat");
+document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value; render(); });
 document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
 
 /* reset every filter back to its default (both the quick finder and
@@ -1225,7 +1218,6 @@ document.getElementById("sort").addEventListener("change", function(e){ state.so
 function resetFilters(){
   state.plat = "all"; state.cat = "all"; state.budget = 0;
   state.q = ""; state.sort = "def";
-  document.getElementById("fq").value = "";
   document.getElementById("q").value = "";
   document.getElementById("sort").value = "def";
   update();
@@ -1388,7 +1380,7 @@ var SELECTORS = [
   ".trustbar .wrap > span",
   ".sec-tag", ".sec-head h2", ".sec-head p",
   ".finder h3", ".finder .pill", ".finder-foot .result span", ".finder-foot .btn",
-  "#catRow .pill", ".toolbar .btn-reset",
+  "#platSeg button", "#catRow .pill", ".toolbar .btn-reset",
   ".combo-badge", ".combo h3", ".combo p", ".combo-steps .step-label", ".combo-steps .no", ".combo-step-text", ".combo .btn", ".combo-note-text",
   ".flow .step-label", ".flow .no", ".flow h3", ".flow p", ".warn p", ".buy-sub",
   ".faq summary", ".faq .body",
@@ -1499,10 +1491,8 @@ function applySettings(){
   if(meta) meta.setAttribute("content", SETTINGS.description);
   if(validUrl(SETTINGS.shopUrl)) document.querySelectorAll("[data-shop-link]").forEach(function(a){ a.href = SETTINGS.shopUrl; });
   if(validUrl(SETTINGS.comboUrl)) document.querySelectorAll("[data-combo-link]").forEach(function(a){ a.href = SETTINGS.comboUrl; });
-  ["fq","q"].forEach(function(id){
-    $(id).placeholder = SETTINGS.searchPlaceholder;
-    $(id).setAttribute("aria-label", SETTINGS.searchLabel);
-  });
+  $("q").placeholder = SETTINGS.searchPlaceholder;
+  $("q").setAttribute("aria-label", SETTINGS.searchLabel);
   var heroImg = document.querySelector(".hero-bg");
   if(heroImg) heroImg.alt = SETTINGS.heroAlt;
   var sort = $("sort");
@@ -1547,7 +1537,7 @@ function enterEdit(){
   document.querySelectorAll(".faq details").forEach(function(d){
     d.dataset.wasOpen = d.open ? "1" : ""; d.open = true;
   });
-  $("fq").disabled = true; $("q").disabled = true; $("sort").disabled = true;
+  $("q").disabled = true; $("sort").disabled = true;
   render(); setEditableAttrs(); updateStatus();
   toast("編輯模式：點文字直接改；改完儲存修改檔或下載網站 HTML 發布");
 }
@@ -1558,7 +1548,7 @@ function exitEdit(){
   $("editFab").hidden = !editUnlocked; $("editBar").hidden = true;
   closeDrawer();
   document.querySelectorAll(".faq details").forEach(function(d){ d.open = d.dataset.wasOpen === "1"; });
-  $("fq").disabled = false; $("q").disabled = false; $("sort").disabled = false;
+  $("q").disabled = false; $("sort").disabled = false;
   setEditableAttrs(); render(); updateStatus();
   var diff = computeDiff();
   toast(diff.count ? "已完成編輯（預覽中，共修改 " + diff.count + " 處）；記得儲存修改檔" : "已離開編輯模式");
@@ -1834,7 +1824,7 @@ function doExportHTML(){
   root.querySelectorAll(".faq details").forEach(function(d){
     d.open = d.dataset.wasOpen === "1"; d.removeAttribute("data-was-open");
   });
-  ["fq","q","sort"].forEach(function(id){
+  ["q","sort"].forEach(function(id){
     var el = root.querySelector("#" + id);
     if(el){ el.removeAttribute("disabled"); el.removeAttribute("value"); }
   });
