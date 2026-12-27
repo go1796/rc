@@ -542,6 +542,40 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
   body.editing .toast{bottom:calc(244px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .efield-row{grid-template-columns:1fr 1fr}
 }
+/* ---------- mobile sticky plans toolbar ----------
+   The two-row mobile nav above stays exactly as it was. Only the
+   plans toolbar (platform seg + search + sort, then the type row
+   with the reset button pinned at its end) sticks while scrolling
+   through the catalog, parked directly under that nav: --mnav-h is
+   measured from the real nav height by the script at the end of
+   the page (91px fallback), so the toolbar neither overlaps the
+   nav nor leaves a gap at any phone width. The toolbar is kept
+   tight (34px control row, 30px type row) and its pills/seg drop
+   the check disc here — the navy/gold selected fill still reads
+   at a glance, and the finder pills above keep their discs. The
+   type row scrolls sideways instead of wrapping. */
+@media(max-width:720px){
+  section[id],#combo{scroll-margin-top:calc(var(--mnav-h,91px) + 10px)}
+  .toolbar{position:sticky;top:var(--mnav-h,91px);padding:6px 8px}
+  .toolbar .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"seg search sort" "cat cat reset";gap:6px;align-items:center;padding:0}
+  .toolbar-in{display:contents}
+  #platSeg{grid-area:seg}
+  .toolbar .search{grid-area:search}
+  .toolbar select.sort{grid-area:sort}
+  .toolbar .btn-reset{grid-area:reset;padding:4px 8px;min-height:30px;font-size:12px;border-radius:9px}
+  .seg{flex:none;padding:3px;border-radius:9px}
+  .seg button{padding:4px 8px;min-height:28px;font-size:12.5px;border-radius:7px;gap:0;white-space:nowrap}
+  .seg button::before{display:none}
+  .search{flex:1 1 auto;min-width:0}
+  .search input{min-height:34px;padding:6px 8px 6px 30px;font-size:13.5px;border-radius:9px}
+  .search svg{left:9px;width:15px;height:15px}
+  select.sort{flex:none;min-height:34px;padding:6px 4px;font-size:12.5px;border-radius:9px;max-width:84px}
+  .catrow{grid-area:cat;gap:5px;margin-top:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .catrow::-webkit-scrollbar{display:none}
+  .toolbar .pill{padding:4px 7px;min-height:30px;font-size:12px;gap:0;flex:none;white-space:nowrap}
+  .toolbar .pill::before{display:none}
+  .toolbar .pill.on{transform:none}
+}
 @media print{.edit-fab,.edit-bar,.edit-drawer{display:none!important}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -2192,6 +2226,24 @@ fetch(LIVE_URL + "?t=" + Date.now(), {
   if(timer) clearTimeout(timer);
   /* Network/parse failure: embedded catalog stays as rendered. */
 });
+})();
+</script>
+<script>
+/* Mobile sticky toolbar offset: the plans toolbar sticks directly
+   under the (unchanged) two-row mobile nav, so publish the nav's
+   real height as --mnav-h for the toolbar's sticky top and the
+   anchor scroll margins. Re-measured whenever the nav resizes
+   (rotation, font load, narrower widths where it wraps taller). */
+(function(){
+  var nav=document.querySelector(".nav");
+  if(!nav)return;
+  function measure(){
+    document.documentElement.style.setProperty("--mnav-h",nav.offsetHeight+"px");
+  }
+  measure();
+  window.addEventListener("resize",measure);
+  if(window.ResizeObserver)new ResizeObserver(measure).observe(nav);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 })();
 </script>
 </body>
