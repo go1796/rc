@@ -398,14 +398,22 @@ details .body ol{margin:0;padding-left:20px;display:grid;gap:8px}
 
 @media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){
-  /* phone: nav links drop to their own row under brand + shop button,
-     wrapping instead of overflowing on very narrow screens */
-  .nav-in{gap:10px;flex-wrap:wrap;height:auto;padding-top:8px;padding-bottom:4px;row-gap:2px}
-  .nav-links{display:flex;order:3;flex-basis:100%;margin-left:0;flex-wrap:wrap;justify-content:space-between}
-  .nav-links a{padding:7px 4px;font-size:13px;white-space:nowrap;min-height:34px}
-  .nav-links a.nav-combo-btn{padding:6px 11px;margin-left:2px;min-height:34px}
+  /* phone: nav links drop to their own row under brand + shop button.
+     The link row must NEVER wrap: at the old fixed 13px the four items
+     (incl. the gold 組合查詢清單 pill) only just fit a 390px phone, so
+     on narrower phones — or with a larger system font — the gold pill
+     wrapped off the row and looked missing. The row is now nowrap and
+     its type scales with the viewport, and the first row is tightened
+     so brand + red shop button stay on one line too; both rows fit
+     whole from 320px up. */
+  .nav-in{gap:8px;flex-wrap:wrap;height:auto;padding:8px 12px 6px;row-gap:4px}
+  .nav-links{display:flex;order:3;flex-basis:100%;margin-left:0;flex-wrap:nowrap;gap:2px;justify-content:space-between;align-items:center}
+  .nav-links a{padding:7px 3px;font-size:clamp(11px,3.4vw,13px);white-space:nowrap;min-height:34px;flex:none}
+  .nav-links a.nav-combo-btn{padding:6px 10px;margin-left:2px;min-height:34px}
+  .brand{gap:8px;font-size:15px}
+  .brand small{font-size:9px;letter-spacing:.08em}
   .brand .mark{width:42px;height:42px}
-  .nav .btn{padding:9px 12px}
+  .nav .btn{padding:8px 11px;font-size:13px;white-space:nowrap;margin-left:auto;flex:none}
   .hero-in{padding:34px 20px 42px;width:100%}
   .hero-stats{grid-template-columns:repeat(2,1fr);gap:6px 0}
   .hero-stats div:nth-child(3){border-left:0;padding-left:0}
