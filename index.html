@@ -119,7 +119,9 @@ section{padding:64px 0}
 .sec-head p{color:var(--muted);margin:8px 0 0;max-width:640px}
 .sec-tag{font-size:12px;font-weight:900;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:8px}
 
-/* filter pills (type row in the catalog toolbar):
+/* budget pills inside the catalog toolbar */
+.pillrow{display:flex;flex-wrap:wrap;gap:9px}
+/* filter pills (budget / type rows in the catalog toolbar):
    same treatment as the db storefront's .chip — the selected pill is
    unmistakable at a glance (deep-navy fill, thick gold rim, white
    extra-bold text, filled gold check disc, gold glow) against pale
@@ -155,32 +157,9 @@ section{padding:64px 0}
 .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
 select.sort{border:1.5px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:11px 12px;min-height:46px;font-weight:600}
 .catrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
-.budgetrow{display:flex;flex-wrap:wrap;gap:9px 14px;margin-top:10px;align-items:center}
+.budgetrow{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;align-items:center}
 .budget-label{font-weight:900;font-size:14.5px;white-space:nowrap}
 .budgetrow .btn-results{margin-left:auto;min-height:44px;padding:10px 20px;white-space:nowrap}
-/* draggable price range (dual-thumb slider) in the catalog toolbar:
-   two native range inputs overlap one shared track; only the thumbs
-   take pointer events, so either handle can be grabbed, and
-   touch-action:none keeps a horizontal drag from scrolling the page.
-   The selected span is the gold fill between the thumbs. */
-.price-range{flex:1 1 340px;max-width:580px;min-width:260px}
-.price-range-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;line-height:1.35}
-.price-scale{font-size:11.5px;color:var(--muted);font-weight:700;white-space:nowrap}
-.price-range-val{font-weight:900;font-size:15.5px;white-space:nowrap}
-.price-range-val.on{color:#9a6b12}
-@media (prefers-color-scheme:dark){.price-range-val.on{color:var(--gold2)}}
-.price-slider{position:relative;height:38px}
-.price-track{position:absolute;left:14px;right:14px;top:50%;height:6px;transform:translateY(-50%);border-radius:999px;background:var(--chip);border:1px solid var(--line)}
-.price-fill{position:absolute;top:-1px;bottom:-1px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.price-slider input[type=range]{position:absolute;inset:0;width:100%;height:38px;margin:0;-webkit-appearance:none;appearance:none;background:transparent;pointer-events:none;touch-action:none}
-.price-slider input[type=range]::-webkit-slider-runnable-track{background:transparent}
-.price-slider input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;pointer-events:auto;cursor:grab;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff0bc,#f3d189 45%,#dfa63e);border:2px solid #fff8e6;box-shadow:0 0 0 2px var(--navy),0 4px 10px rgba(7,20,38,.35)}
-.price-slider input[type=range]::-moz-range-track{background:transparent}
-.price-slider input[type=range]::-moz-range-thumb{pointer-events:auto;cursor:grab;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff0bc,#f3d189 45%,#dfa63e);border:2px solid #fff8e6;box-shadow:0 0 0 2px var(--navy),0 4px 10px rgba(7,20,38,.35)}
-.price-slider input[type=range]:active::-webkit-slider-thumb{cursor:grabbing}
-.price-slider input[type=range]:focus-visible{outline:none}
-.price-slider input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px rgba(232,188,98,.85),0 0 0 5px var(--navy),0 4px 10px rgba(7,20,38,.35)}
-.price-slider input[type=range]:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px rgba(232,188,98,.85),0 0 0 5px var(--navy),0 4px 10px rgba(7,20,38,.35)}
 /* mobile-only collapsible-filter toggle; desktop shows every
    control at once, so the button never appears there */
 .filter-toggle{display:none}
@@ -593,8 +572,8 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
    plus a gold 篩選 button carrying a badge with the number of
    non-default conditions hidden in the panel (platform is not
    counted; it stays visible). Tapping 篩選 expands the panel
-   under that row inside the same sticky bar: type pills, price
-   range slider, search, sort, reset and 查看篩選結果, each a full-size
+   under that row inside the same sticky bar: type pills, budget
+   cap, search, sort, reset and 查看篩選結果, each a full-size
    touch target; platform is not repeated in the panel. Desktop is
    untouched: every control stays visible and the toggle is hidden.
    Edit mode forces the panel open so every editable label in the
@@ -608,27 +587,20 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
   .toolbar-in,.budgetrow{display:contents}
   /* panel controls stay hidden until the panel is opened; the
      platform segment is the resident row and always shows */
-  .catrow,.toolbar .search,.toolbar select.sort,.toolbar .btn-reset,.budget-label,#priceRange,.toolbar .btn-results{display:none}
+  .catrow,.toolbar .search,.toolbar select.sort,.toolbar .btn-reset,.budget-label,#budgetRow,.toolbar .btn-results{display:none}
   .toolbar.open .catrow,body.editing .toolbar .catrow{display:flex}
   .toolbar.open .search,body.editing .toolbar .search{display:block}
   .toolbar.open select.sort,body.editing .toolbar select.sort{display:block}
   .toolbar.open .btn-reset,body.editing .toolbar .btn-reset,
   .toolbar.open .btn-results,body.editing .toolbar .btn-results{display:flex}
   .toolbar.open .budget-label,body.editing .toolbar .budget-label{display:block}
-  .toolbar.open #priceRange,body.editing .toolbar #priceRange{display:block}
+  .toolbar.open #budgetRow,body.editing .toolbar #budgetRow{display:flex}
   #platSeg{grid-area:plat;width:100%}
   .toolbar .search{grid-area:search;min-width:0}
   .toolbar select.sort{grid-area:sort}
   .toolbar .btn-reset{grid-area:reset}
   .budget-label{grid-area:budgetLabel;font-size:13.5px;line-height:1.3}
-  #priceRange{grid-area:budgetRow;min-width:0;max-width:none}
-  /* roomier slider in the phone filter panel: 30px thumbs on a 42px
-     tall strip, easy to grab without catching the page scroll */
-  .price-slider{height:42px}
-  .price-slider input[type=range]{height:42px}
-  .price-track{left:15px;right:15px}
-  .price-slider input[type=range]::-webkit-slider-thumb{width:30px;height:30px}
-  .price-slider input[type=range]::-moz-range-thumb{width:26px;height:26px}
+  #budgetRow{grid-area:budgetRow;flex-wrap:wrap;gap:6px;min-width:0}
   .toolbar .btn-results{grid-area:results;margin-left:0;min-height:48px;padding:12px 16px;font-size:16px;border-radius:12px}
   /* resident row: platform segment + filter toggle; the type
      pills live in the panel and wrap so every type is visible */
@@ -654,7 +626,7 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
   .toolbar .pill{padding:6px 11px;min-height:36px;font-size:13px;gap:0;flex:none;white-space:nowrap}
   .toolbar .pill::before{display:none}
   .toolbar .pill.on{transform:none}
-  #catRow .pill{flex:1 1 auto;justify-content:center;min-height:38px;padding:7px 10px;font-size:13.5px}
+  #budgetRow .pill,#catRow .pill{flex:1 1 auto;justify-content:center;min-height:38px;padding:7px 10px;font-size:13.5px}
   #grid{scroll-margin-top:calc(var(--mnav-h,91px) + 66px)}
 }
 /* very narrow phones: trim the resident row's padding so the
@@ -801,18 +773,9 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
     </div>
     <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-label="篩選"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>篩選<span class="filter-badge" id="filterBadge" hidden>0</span><svg class="filter-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="budgetrow">
-      <span class="budget-label">價格範圍</span>
-      <div class="price-range" id="priceRange">
-        <div class="price-range-top">
-          <span class="price-scale">NT$0</span>
-          <span class="price-range-val" id="priceRangeVal" aria-live="polite">不限</span>
-          <span class="price-scale" id="priceScaleMax">NT$4,800</span>
-        </div>
-        <div class="price-slider" id="priceSlider">
-          <div class="price-track"><div class="price-fill" id="priceFill"></div></div>
-          <input type="range" id="priceMin" min="0" max="4800" step="50" value="0" aria-label="最低價格">
-          <input type="range" id="priceMax" min="0" max="4800" step="50" value="4800" aria-label="最高價格">
-        </div>
+      <span class="budget-label">預算上限</span>
+      <div class="pillrow" id="budgetRow">
+        <button class="pill" data-v="500">NT$500 內</button><button class="pill" data-v="1000">NT$1,000 內</button><button class="pill" data-v="2000">NT$2,000 內</button><button class="pill on" data-v="0">不限</button>
       </div>
       <a class="btn btn-red btn-results" href="#grid" data-view-results>查看篩選結果 ↓</a>
     </div>
@@ -1147,9 +1110,7 @@ var SETTINGS = {
   searchLabel:"搜尋方案", sortLabel:"排序方式"
 };
 /*__CONTENT_LABELS_END__*/
-/* priceMin/priceMax are the draggable price range; priceMax null
-   means the top of the slider (no upper limit) */
-var state = {plat:"all", cat:"all", priceMin:0, priceMax:null, q:"", sort:"def"};
+var state = {plat:"all", cat:"all", budget:0, q:"", sort:"def"};
 var compare = [];
 var byCode = {};
 function rebuildIndex(){ byCode = {}; DATA.forEach(function(d){ byCode[d[0]] = d; }); }
@@ -1220,8 +1181,7 @@ function filtered(){
   var list = DATA.filter(function(d){
     if(state.plat!=="all" && d[1]!==state.plat) return false;
     if(state.cat!=="all" && d[2]!==state.cat) return false;
-    if(d[3] < state.priceMin) return false;
-    if(state.priceMax !== null && d[3] > state.priceMax) return false;
+    if(state.budget && d[3] > state.budget) return false;
     if(q){
       var hay = (d[0]+" "+d[4]+" "+(d[8]?OPTS[d[8]]:"")+" "+CAT[d[2]]+" "+serverOf(d)).toLowerCase();
       if(hay.indexOf(q) < 0) return false;
@@ -1252,7 +1212,6 @@ function render(){
   } else {
     grid.innerHTML = list.map(cardHTML).join("");
   }
-  syncPriceUI();
   updateFilterBadge();
   notifyRender();
 }
@@ -1260,18 +1219,17 @@ function render(){
 function syncControls(){
   document.querySelectorAll("#platSeg button").forEach(function(b){ b.classList.toggle("on", b.dataset.v===state.plat); });
   document.querySelectorAll("#catRow .pill").forEach(function(b){ b.classList.toggle("on", b.dataset.v===state.cat); });
-  syncPriceUI();
+  document.querySelectorAll("#budgetRow .pill").forEach(function(b){ b.classList.toggle("on", +b.dataset.v===state.budget); });
 }
 /* Mobile filter-toggle badge: count the non-default conditions
-   that live inside the collapsed panel (type, price range, search
+   that live inside the collapsed panel (type, budget cap, search
    text, sort). The platform segment stays visible when collapsed,
    so it is not counted — its selected button already shows. */
 function updateFilterBadge(){
   var badge = document.getElementById("filterBadge");
   var toggle = document.getElementById("filterToggle");
   if(!badge || !toggle) return;
-  var n = (state.cat!=="all" ? 1 : 0)
-        + ((state.priceMin > 0 || state.priceMax !== null) ? 1 : 0)
+  var n = (state.cat!=="all" ? 1 : 0) + (state.budget ? 1 : 0)
         + (state.q.trim() ? 1 : 0) + (state.sort!=="def" ? 1 : 0);
   badge.textContent = n;
   badge.hidden = !n;
@@ -1286,80 +1244,14 @@ function bindPills(id, key, numeric){
     update();
   });
 }
-bindPills("platSeg","plat"); bindPills("catRow","cat");
-
-/* Draggable price range: the slider spans NT$0 up to the priciest
-   plan rounded up to the next NT$100, in NT$50 steps. The ceiling
-   is recomputed from DATA on every sync, so live data with a new
-   top price stretches the slider to match; a max thumb parked at
-   the top means "no upper limit" (state.priceMax null). */
-var priceMinEl = document.getElementById("priceMin");
-var priceMaxEl = document.getElementById("priceMax");
-function priceCeil(){
-  var top = 0;
-  DATA.forEach(function(d){ if(d[3] > top) top = d[3]; });
-  return Math.max(500, Math.ceil(top / 100) * 100);
-}
-function syncPriceUI(){
-  if(!priceMinEl || !priceMaxEl) return;
-  var ceil = priceCeil();
-  if(state.priceMin > ceil) state.priceMin = ceil;
-  if(state.priceMax !== null && state.priceMax >= ceil) state.priceMax = null;
-  var lo = state.priceMin, hi = state.priceMax === null ? ceil : state.priceMax;
-  priceMinEl.max = ceil; priceMaxEl.max = ceil;
-  priceMinEl.value = lo; priceMaxEl.value = hi;
-  /* whichever thumb is in the upper half rides on top, so both
-     stay grabbable when the range is squeezed against an end */
-  priceMinEl.style.zIndex = lo > ceil / 2 ? 5 : 3;
-  priceMaxEl.style.zIndex = 4;
-  var fill = document.getElementById("priceFill");
-  fill.style.left = (lo / ceil * 100) + "%";
-  fill.style.width = ((hi - lo) / ceil * 100) + "%";
-  document.getElementById("priceScaleMax").textContent = money(ceil);
-  var val = document.getElementById("priceRangeVal");
-  var active = lo > 0 || state.priceMax !== null;
-  val.textContent = !active ? "不限"
-    : state.priceMax === null ? money(lo) + " 以上"
-    : money(lo) + " ～ " + money(hi);
-  val.classList.toggle("on", active);
-  priceMinEl.setAttribute("aria-valuetext", money(lo));
-  priceMaxEl.setAttribute("aria-valuetext", state.priceMax === null ? "不限" : money(hi));
-}
-function onPriceInput(which){
-  var ceil = priceCeil();
-  var lo = +priceMinEl.value, hi = +priceMaxEl.value;
-  /* thumbs may meet (a single price point) but never cross */
-  if(which === "min" && lo > hi){ lo = hi; priceMinEl.value = lo; }
-  if(which === "max" && hi < lo){ hi = lo; priceMaxEl.value = hi; }
-  state.priceMin = lo;
-  state.priceMax = hi >= ceil ? null : hi;
-  syncPriceUI();
-  render();
-}
-priceMinEl.addEventListener("input", function(){ onPriceInput("min"); });
-priceMaxEl.addEventListener("input", function(){ onPriceInput("max"); });
-/* tapping the track (not a thumb) moves the nearer thumb there */
-document.getElementById("priceSlider").addEventListener("pointerdown", function(e){
-  if(e.target === priceMinEl || e.target === priceMaxEl) return;
-  var rect = this.getBoundingClientRect();
-  var ceil = priceCeil();
-  var ratio = (e.clientX - rect.left - 14) / Math.max(1, rect.width - 28);
-  var v = Math.round(Math.min(1, Math.max(0, ratio)) * ceil / 50) * 50;
-  var hi = state.priceMax === null ? ceil : state.priceMax;
-  if(Math.abs(v - state.priceMin) <= Math.abs(v - hi)){
-    priceMinEl.value = Math.min(v, hi); onPriceInput("min");
-  } else {
-    priceMaxEl.value = Math.max(v, state.priceMin); onPriceInput("max");
-  }
-});
+bindPills("platSeg","plat"); bindPills("catRow","cat"); bindPills("budgetRow","budget",true);
 document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value; render(); });
 document.getElementById("sort").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
 
 /* reset every filter in the catalog toolbar back to its default
    and re-render */
 function resetFilters(){
-  state.plat = "all"; state.cat = "all";
-  state.priceMin = 0; state.priceMax = null;
+  state.plat = "all"; state.cat = "all"; state.budget = 0;
   state.q = ""; state.sort = "def";
   document.getElementById("q").value = "";
   document.getElementById("sort").value = "def";
@@ -1565,7 +1457,7 @@ var SELECTORS = [
   ".eyebrow", ".hero h1", ".hero .lead", ".hero-cta a", ".hero-stats .v", ".hero-stats .k",
   ".trustbar .wrap > span",
   ".sec-tag", ".sec-head h2", ".sec-head p",
-  "#platSeg button", "#catRow .pill", ".budget-label",
+  "#platSeg button", "#catRow .pill", ".budget-label", "#budgetRow .pill",
   ".toolbar .btn-reset", ".toolbar .btn-results",
   ".combo-badge", ".combo h3", ".combo p", ".combo-steps .step-label", ".combo-steps .no", ".combo-step-text", ".combo .btn", ".combo-note-text",
   ".flow .step-label", ".flow .no", ".flow h3", ".flow p", ".warn p", ".buy-sub",
