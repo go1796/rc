@@ -572,8 +572,8 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
    plus a gold 篩選 button carrying a badge with the number of
    non-default conditions hidden in the panel (platform is not
    counted; it stays visible). Tapping 篩選 expands the panel
-   under that row inside the same sticky bar: type pills, budget
-   cap, search, sort, reset and 查看篩選結果, each a full-size
+   under that row inside the same sticky bar: type pills, price
+   range, search, sort, reset and 查看篩選結果, each a full-size
    touch target; platform is not repeated in the panel. Desktop is
    untouched: every control stays visible and the toggle is hidden.
    Edit mode forces the panel open so every editable label in the
@@ -627,6 +627,9 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
   .toolbar .pill::before{display:none}
   .toolbar .pill.on{transform:none}
   #budgetRow .pill,#catRow .pill{flex:1 1 auto;justify-content:center;min-height:38px;padding:7px 10px;font-size:13.5px}
+  /* six price-range pills: three per row on phones, wrapping
+     further on very narrow screens instead of squeezing */
+  #budgetRow .pill{flex:1 1 30%}
   #grid{scroll-margin-top:calc(var(--mnav-h,91px) + 66px)}
 }
 /* very narrow phones: trim the resident row's padding so the
@@ -773,9 +776,9 @@ body.editing [data-edit-id]:focus,body.editing [data-pfield]:focus{outline:2px s
     </div>
     <button type="button" class="filter-toggle" id="filterToggle" aria-expanded="false" aria-label="篩選"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 5h18l-7 8v5l-4 2v-7z"/></svg>篩選<span class="filter-badge" id="filterBadge" hidden>0</span><svg class="filter-chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="budgetrow">
-      <span class="budget-label">預算上限</span>
+      <span class="budget-label">價格區間</span>
       <div class="pillrow" id="budgetRow">
-        <button class="pill" data-v="500">NT$500 內</button><button class="pill" data-v="1000">NT$1,000 內</button><button class="pill" data-v="2000">NT$2,000 內</button><button class="pill on" data-v="0">不限</button>
+        <button class="pill on" data-v="0">不限</button><button class="pill" data-v="1">500 以下</button><button class="pill" data-v="2">501～1,000</button><button class="pill" data-v="3">1,001～1,500</button><button class="pill" data-v="4">1,501～2,000</button><button class="pill" data-v="5">2,000 以上</button>
       </div>
       <a class="btn btn-red btn-results" href="#grid" data-view-results>查看篩選結果 ↓</a>
     </div>
@@ -1176,12 +1179,26 @@ function cardHTML(d){
     + '<button class="iconbtn'+(inCmp?" on":"")+'" data-cmp="'+code+'" aria-label="'+esc(LABELS.compareAria)+' '+code+'">'+esc(inCmp?LABELS.comparing:LABELS.compare)+'</button>'
     + '<button class="detailbtn" data-detail="'+code+'">'+esc(LABELS.detail)+'</button></div></article>';
 }
+/* Price-range filter: state.budget is a range code (0 = 不限).
+   Boundaries are inclusive as labelled — 500 以下 includes 500,
+   501～1,000 includes both ends, and so on; 2,000 以上 is > 2,000,
+   so every price falls in exactly one range. */
+function inBudget(price){
+  switch(state.budget){
+    case 1: return price <= 500;
+    case 2: return price >= 501 && price <= 1000;
+    case 3: return price >= 1001 && price <= 1500;
+    case 4: return price >= 1501 && price <= 2000;
+    case 5: return price > 2000;
+    default: return true;
+  }
+}
 function filtered(){
   var q = state.q.trim().toLowerCase();
   var list = DATA.filter(function(d){
     if(state.plat!=="all" && d[1]!==state.plat) return false;
     if(state.cat!=="all" && d[2]!==state.cat) return false;
-    if(state.budget && d[3] > state.budget) return false;
+    if(!inBudget(d[3])) return false;
     if(q){
       var hay = (d[0]+" "+d[4]+" "+(d[8]?OPTS[d[8]]:"")+" "+CAT[d[2]]+" "+serverOf(d)).toLowerCase();
       if(hay.indexOf(q) < 0) return false;
@@ -1222,7 +1239,7 @@ function syncControls(){
   document.querySelectorAll("#budgetRow .pill").forEach(function(b){ b.classList.toggle("on", +b.dataset.v===state.budget); });
 }
 /* Mobile filter-toggle badge: count the non-default conditions
-   that live inside the collapsed panel (type, budget cap, search
+   that live inside the collapsed panel (type, price range, search
    text, sort). The platform segment stays visible when collapsed,
    so it is not counted — its selected button already shows. */
 function updateFilterBadge(){
